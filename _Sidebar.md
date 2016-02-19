@@ -17,16 +17,14 @@
 * [[Window]]
 
 **iOS SDK**
-* **General**
+  * **General**
 * [[Posted Notifications]]
 * [[Remote Notifications]]
-
-* **Classes**
+  * **Classes**
 * [[PredixMobilityConfiguration]]
 * [[PredixMobilityManager]]
-
-* **Protocols**
-* [[PredixAppWindowProtocol]]
+  * **Protocols**
+* [[PredixAppWindowProtocol]]   
 
 **iOS Examples**
 * [[Download Status Example]]
