@@ -1,0 +1,37 @@
+##### Connectivity: 
+Posted when the Reachability Watcher detects a connectivity state change.
+
+*Name:* ReachabilityWatcherNotification  
+*Parameters:* Array describing current connectivity state.
+
+Possible flags:
+* Offline
+* Online
+* Wifi
+* Cell
+* Authenticated
+* OfflineAuthenticated
+* Internet
+
+---
+##### Data Download status:
+*Name:* DatabaseDownloadNotification  
+*Parameters:* Dictionary describing current download state.
+
+* type: "push" or "pull"
+* totalChangesCount: number of total changes being downloaded/uploaded 
+* completedChangesCount: number of changes that have been downloaded/uploaded
+* currentStatus: Possible values: "Stopped" / "Offline" / "Idle" / "Active"
+* lastErrorDescription: Only included if there was an error.
+* lastErrorCode: Only included if there was an error.
+
+---
+##### Document Changes:
+*Name:* DocumentChangedNotification/**docid**  
+*Parameters:* Dictionary describing the document change.
+
+* documentID: **docid**
+* revisionId: the current document revision id
+* isCurrentRevision: Boolean indicating if revisionId is the current revision
+* inConflict: Boolean indicating if the document is currently in a conflict state
+* fromReplication: Boolean indicating if the document change occurred due to a replication update. 
