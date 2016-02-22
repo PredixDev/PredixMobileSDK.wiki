@@ -9,4 +9,4 @@ After creation, the request will be forwarded to the Couchbase REST API by repla
 
 **Output:** Forwarded without change from the Couchbase REST API response.
 
-[Couchbase Lite REST API documentation](http://developer.couchbase.com/documentation/mobile/1.1.0/develop/references/couchbase-lite/rest-api/index.html)
+[Couchbase Lite REST API documentation](http://developer.couchbase.com/documentation/mobile/1.2/develop/references/couchbase-lite/rest-api/index.html)
