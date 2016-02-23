@@ -41,3 +41,5 @@ Possible flags:
 *Name:* InitialReplicationCompleteNotification
 
 Posted when the local database has completed it's first replication. After this point, the database is considered up-to-date and it is safe to store and retrieve data.
+
+This notification is only useful for Container observers, not webapps. By the time webapps are started, this notification has already occurred.
