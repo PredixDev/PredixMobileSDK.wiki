@@ -35,3 +35,9 @@ Possible flags:
 * isCurrentRevision: Boolean indicating if revisionId is the current revision
 * inConflict: Boolean indicating if the document is currently in a conflict state
 * fromReplication: Boolean indicating if the document change occurred due to a replication update. 
+
+---
+##### Initial Replication Complete:
+*Name:* InitialReplicationCompleteNotification
+
+Posted when the local database has completed it's first replication. After this point, the database is considered up-to-date and it is safe to store and retrieve data.
