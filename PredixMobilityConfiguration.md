@@ -39,8 +39,8 @@ would return all documents that contained a "type" field, that were not flagged 
 
 
 ### Properties: 
-* #####defaultLoggingLevel
-  sets a default logging level for logging within the system.
+* #####defaultLoggingLevel    
+sets a default logging level for logging within the system.
 
 * **defaultDatabaseName**  
 sets the default local database name.
