@@ -39,7 +39,7 @@ would return all documents that contained a "type" field, that were not flagged 
 
 
 ### Properties: 
-* **defaultLoggingLevel**  
+* #####defaultLoggingLevel
   sets a default logging level for logging within the system.
 
 * **defaultDatabaseName**  
