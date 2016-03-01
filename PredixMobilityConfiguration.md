@@ -144,6 +144,9 @@ sets whether or not the SDK will load default iOS Settings values from the Setti
 * **shouldIssueWarningsForPlaceholderULRs**  
 sets whether or not the SDK will log warning messages when images from "placehold.it" are detected
 
+* **requireDevicePasscodeSet**
+set whether or not the boot service will return an error if the device does not have a passcode set. iOS device passcodes are a critical security feature, and it's recommended for a secure system a passcode should be required.
+
 * **defaultInitializationDetectionKey**  
 sets the key used to detect changes in iOS Settings and automatically load them
 
