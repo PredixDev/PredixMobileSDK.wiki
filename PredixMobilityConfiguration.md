@@ -148,6 +148,15 @@ sets whether or not the SDK will log warning messages when images from "placehol
 sets whether or not the boot service will return an error if the device does not have a passcode set.   
 **Defaults to true**. iOS device passcodes are a critical security feature, and it's recommended for a secure system a passcode should be required.
 
+* #####localStorageURL
+The file URL where all data used by the SDK is stored.
+
+* #####userLocalStorageURL
+The file URL for data specific to the logged in user
+
+* #####keychainAccessGroup
+If set, all keychain access will use this Keychain access group
+
 * #####defaultInitializationDetectionKey
 sets the key used to detect changes in iOS Settings and automatically load them
 
@@ -156,3 +165,8 @@ sets whether or not the SDK will by default log all HTTP requests detected withi
 
 * #####dataViewDefinitions
 An array of view definitions, consisting of a  view name, version, and closure that maps the view. The method **appendDataViewDefinition(...)** is a helper method to append new definitions to this array.
+
+
+
+
+
