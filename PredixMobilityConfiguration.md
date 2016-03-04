@@ -157,6 +157,9 @@ The file URL for data specific to the logged in user
 * #####keychainAccessGroup
 If set, all keychain access will use this Keychain access group
 
+* #####versionInfo
+String of version information for SDK and dependent libraries
+
 * #####defaultInitializationDetectionKey
 sets the key used to detect changes in iOS Settings and automatically load them
 
@@ -165,7 +168,6 @@ sets whether or not the SDK will by default log all HTTP requests detected withi
 
 * #####dataViewDefinitions
 An array of view definitions, consisting of a  view name, version, and closure that maps the view. The method **appendDataViewDefinition(...)** is a helper method to append new definitions to this array.
-
 
 
 
