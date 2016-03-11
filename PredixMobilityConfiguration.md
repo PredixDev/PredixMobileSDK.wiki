@@ -39,6 +39,20 @@ would return all documents that contained a "type" field, that were not flagged 
 
 
 ### Properties:
+* #####automaticallyListenForApplicationStateEvents
+By default the SDK will automatically listen for these application state events: 
+
+   * applicationWillResignActive
+   * applicationDidEnterBackground
+   * applicationWillEnterForeground
+   * applicationDidBecomeActive
+   * applicationWillTerminate
+
+   Setting this property to false will prevent this, in which case the container app is expected to call the these methods on the SDK directly. If this property is true, but the SDK method for a state event is called by the container anyway, the SDK will stop listening to that particular event, and expect the container app to continue to call the method directly.
+
+* #####considerUIReadyWhenApplicationDidBecomeActive
+The SDK needs to know when the UI is ready to start interaction and to display elements on the screen. By default, the SDK knows the UI is ready when the SDK's applicationDidBecomeActive method is called. This behavior can be overridden by setting this property to false. In which case the SDK will wait until it receives a posted "UIReadyNotification" notification before considering the UI to be ready to start interaction.
+
 * #####defaultLoggingLevel
 sets a default logging level for logging within the system.
 
@@ -168,7 +182,6 @@ sets whether or not the SDK will by default log all HTTP requests detected withi
 
 * #####dataViewDefinitions
 An array of view definitions, consisting of a  view name, version, and closure that maps the view. The method **appendDataViewDefinition(...)** is a helper method to append new definitions to this array.
-
 
 
 
