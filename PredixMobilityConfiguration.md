@@ -16,7 +16,7 @@ Used to create data views for querying data documents within the application.
 
 * version: Version number of the view. Must be changed if the code within the mapFunction changes.
 
-* mapFunction: closure that defines the view, and will be called during indexing. The properties parameter will include the data document. For every call to the emit function, an indexed key and value will be created. Keys can then be used to filter (query) the view.
+* mapFunction: closure that defines the view, and will be called during indexing. The properties parameter will include the data document. For every call to the emit function, an indexed key (first parameter) and value (second parameter) will be created. Keys can then be used to filter (query) the view. In addition to primative types, both keys and values can also be arrays. Arrays as values are very useful is can allow multiple values to be returned when querying the view, preventing the need to retrieve an entire document when only a few values are needed.
 
 Example:
 
@@ -37,6 +37,37 @@ Then a subsequent query:
 
 would return all documents that contained a "type" field, that were not flagged for deletion, where the value of the "type" field was "test". The returned rows would contain only the id, and type field, no additional values.
 
+######*Full Text Search views:*
+A view can be setup to allow for full text searching in string fields. The class FullTextSearch has a static function, createKey. If the output of this function is used as the first parameter of the emit function, the resulting view will be a full text search view.
+
+Example:
+
+    PredixMobilityConfiguration.appendDataViewDefinition("myviews/search_large_text", version: "1", mapFunction: { (properties, emit) -> () in
+        if let largeText = properties["largeText"] as? String
+        {
+      	   let textKey = FullTextSearch.createKey(largeText)
+           emit(textKey, nil)
+        }
+    })
+
+Querying a full text view can then be done using the CDB service:
+
+    http://pmapi/cdb/~/_design/myviews/_view/search_large_text?full_text=%22searchterm%22
+
+In addition to the querystring parameter full_text, the parameter "snippets" can be included. If this is included, each row in the resulting return set will include a "snippet" property containing a snippet of the full text highlighting the matched search words.
+
+    http://pmapi/cdb/~/_design/myviews/_view/search_large_text?full_text=%22searchterm%22&snippets
+
+The *full_text* parameter can include:
+
+* Either individual words, or phrases delimited by double-quotes.
+* Appending a * to a search term denotes a prefix search that matches any word beginning with that term.
+* When multiple search terms are separated by spaces, all of them have to match -- it's an implicit "AND" conjunction.
+* You can also put the words *AND* or *OR* (in all caps) between terms.
+* The word *NOT* (in all caps) before a term negates it: only rows that don't include it will be returned.
+* The word *NEAR* (in all caps) between terms is like *AND* but also requires that the matches be near each other. 
+* NEAR can be followed by a "/" and a number to indicate how near one term must be from another to be a match: NEAR/3 would indicate the search terms must been within three words of each other. Default NEAR alone is equivalent to NEAR/10.
+* Multiple terms or expressions can be wrapped in parentheses for grouping.
 
 ### Properties:
 * #####automaticallyListenForApplicationStateEvents
