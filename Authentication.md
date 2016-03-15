@@ -73,7 +73,7 @@ It is expected this web page will in turn call the _http://pmapi/auth/*token*/up
 ---
 **Method:** _PUT_
 
-**URL:** _http://pmapi/auth/*token*/authenticate_
+**URL:** _http://pmapi/auth/**token**/authenticate_
 
 Authenticates a user's offline password.
 
