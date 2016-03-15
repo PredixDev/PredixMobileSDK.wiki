@@ -68,12 +68,12 @@ Where:
 * _token_ is a token that must be used to call the authentication service to complete the setup process
 * _username_ is the username of the offline user.
 
-It is expected this web page will in turn call the _http://pmapi/auth/*token*/update_ to complete the process of updating the users password.
+It is expected this web page will in turn call the _http://pmapi/auth/\<token>/update_ to complete the process of updating the users password.
 
 ---
 **Method:** _PUT_
 
-**URL:** _http://pmapi/auth/**token**/authenticate_
+**URL:** _http://pmapi/auth/\<token>/authenticate_
 
 Authenticates a user's offline password.
 
@@ -93,7 +93,7 @@ Status Codes:
 ---
 **Method:** _PUT_
 
-**URL:** _http://pmapi/auth/*token*/setup_
+**URL:** _http://pmapi/auth/\<token>/setup_
 
 **Input:** Query string elements:
 * p = _password_
@@ -110,7 +110,7 @@ Status Codes:
 --- 
 **Method:** _PUT_
 
-**URL:** _http://pmapi/auth/*token*/update_
+**URL:** _http://pmapi/auth/\<token>/update_
 
 **Input:** Query string elements:
 * o = _old password_
