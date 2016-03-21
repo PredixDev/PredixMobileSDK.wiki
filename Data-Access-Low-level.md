@@ -7,6 +7,8 @@ If **databasename** is not yet created locally the database will be created, if 
 
 After creation, the request will be forwarded to the Couchbase REST API by replacing the host name, and removing the first path component (cdb). All request components, headers, method, HTTP body, etc, will be passed to the Couchbase REST API system.
 
+Not all Couchbase REST API calls are supported. Only Couchbase REST API calls that take the database name as the first component of the path are supported.
+
 **Output:** Forwarded without change from the Couchbase REST API response.
 
 [Couchbase Lite REST API documentation](http://developer.couchbase.com/documentation/mobile/1.2/develop/references/couchbase-lite/rest-api/index.html)
