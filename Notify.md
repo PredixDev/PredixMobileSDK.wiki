@@ -2,7 +2,7 @@
 
 Allows subscription and unsubscription from System Event Notifications and Local Notifications. (Local Notifications supported for iOS only.)
 
-####Event Notifications
+####System Event Notifications
 
 **Method:** _POST_
 
