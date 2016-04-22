@@ -12,6 +12,8 @@ Allows subscription and unsubscription from System Event Notifications and Local
 
 If the **notificationName** notification has associated data object that is serializable into JSON, the object will be passed to the script function by default as the first parameter.
 
+The script parameter can contain simply a method name, without trailing parentheses (e.g. "methodName", instead of "methodName()").  When this is the case, the string "({});", is appended to the script.
+
 Tokens `{}` and `{notificationName}` can be used to control the script parameters.
 * `{}` is substituted for the notification object
 * `{notificationName}` is substituted for the name of the notification
