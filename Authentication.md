@@ -143,7 +143,7 @@ Status Codes:
 
 **Method:** _GET_
 
-**URL:** _http://pmapi/auth
+**URL:** _http://pmapi/auth_
 
 Returns the status of the login process via HTTP Status codes:
 
