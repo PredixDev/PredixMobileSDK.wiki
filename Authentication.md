@@ -1,6 +1,7 @@
 ####Description: Authentication Service
 Manages user authentication and login.
 
+<a name="pmapi_auth" />
 **Method:** _POST_
 
 **URL:** _http://pmapi/auth_
