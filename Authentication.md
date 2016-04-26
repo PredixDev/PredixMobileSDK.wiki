@@ -21,7 +21,7 @@ If device is online, initializes the login process and shows the login page. Thi
 
 If device is offline, and offline login was previously configured, displays the offline login page.
 
-The offline login webApp is configured in the Boot document, with the element "offlineName". This webApp will be extracted, and the filename configured in webApp document "main" element will be used to start the login process. This web page will be called with two query string parameters:
+The offline login web app is configured in the Boot document, with the element "offlineName". This web app will be extracted, and the filename configured in webApp document "main" element will be used to start the login process. This web page will be called with two query string parameters:
 * t = _token_
 * u = _username_
 
@@ -61,7 +61,7 @@ Status Codes:
 * 200 -- Update completed.  
 * 400 -- Bad Request: Authentication is already in progress, user is not already authenticated online, boot document does not contain offline package configuration, offline package setup element not configured, or keychain is already configured for this user.
 
-The filename configured in offline webApp document "manage" element will be displayed. This web page will be called with two query string parameters:
+The filename configured in offline web app document "manage" element will be displayed. This web page will be called with two query string parameters:
 * t = _token_
 * u = _username_
 
