@@ -89,7 +89,7 @@ Status Codes:
 * 200 -- Password  is valid. The authentication page will now be closed, and the _http://pmapi/auth_ request will complete.  
 * 400 -- Bad Request: Authentication is not already in progress, or query string elements are not as expected.  
 * 403 -- Forbidden: Provided password did not validate.  
-* 404 -- Not Found: Token is invalid, or the system is not expecting the authenticate request as this time.  
+* 404 -- Not Found: Token is invalid, or the system is not expecting the authenticate request at this time.  
 
 ---
 **Method:** _PUT_
