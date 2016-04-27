@@ -106,7 +106,7 @@ And _password_ is the user's password to configure.
 Status Codes:  
 * 200 -- The password was saved. The authentication setup page will now be closed, and the _http://pmapi/auth/setup_ request will complete.  
 * 400 -- Bad Request: Authentication setup is not already in progress, or query string elements are not as expected, or user is no longer authenticated online.  
-* 404 -- Not Found: Token is invalid, or the system is not expecting the setup request as this time.  
+* 404 -- Not Found: Token is invalid, or the system is not expecting the setup request at this time.  
 
 --- 
 **Method:** _PUT_
@@ -125,7 +125,7 @@ Status Codes:
 * 200 -- The password was saved. The authentication setup page will now be closed, and the _http://pmapi/auth/setup_ request will complete.  
 * 400 -- Bad Request: Authentication setup is not already in progress, or query string elements are not as expected, or user is no longer authenticated online.  
 * 403 -- Forbidden: The old password does not match
-* 404 -- Not Found: Token is invalid, or the s ystem is not expecting the setup request as this time.  
+* 404 -- Not Found: Token is invalid, or the s ystem is not expecting the setup request at this time.  
 
 ---
 
