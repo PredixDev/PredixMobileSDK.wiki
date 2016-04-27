@@ -118,7 +118,7 @@ Status Codes:
 * p = _new password_
 
 Where _token_ is the token passed to the authentication page when started. See _http://pmapi/auth/update_ above.
-And _old password_ is the users original password, while _new password_ is the user's password to configure.
+_old password_ is the users original password.  _new password_ is the new offline password to store for the user.
 
 **Output:**  
 Status Codes:  
