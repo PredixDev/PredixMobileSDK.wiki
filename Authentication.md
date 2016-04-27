@@ -82,7 +82,7 @@ Authenticates a user's offline password.
 * p = _password_
 
 Where _token_ is the token passed to the authentication page when started. See _http://pmapi/auth_ above.
-And _password_ is the user's password to authenticate.
+_password_ is the user's password to authenticate.
 
 **Output:**  
 Status Codes:  
@@ -100,7 +100,7 @@ Status Codes:
 * p = _password_
 
 Where _token_ is the token passed to the authentication page when started. See _http://pmapi/auth/setup_ above.
-And _password_ is the user's password to configure.
+_password_ is the user's password to configure.
 
 **Output:**  
 Status Codes:  
