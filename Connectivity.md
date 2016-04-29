@@ -16,9 +16,9 @@ Possible flags:
 * Authenticated
 * OfflineAuthenticated
 
-The below flag groups are exclusive, and only at most one flag from each of the below groups will be present in the connectivity release returned:
-
 ####Exclusive State Groups:
+
+The below flag groups are exclusive, and only at most one flag from each of the below groups will be present in the connectivity release returned:
 
 **Connection State:**
 * Offline
