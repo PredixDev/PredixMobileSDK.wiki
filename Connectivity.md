@@ -38,11 +38,14 @@ The below flag groups are exclusive, and only at most one flag from each of the 
 - "Internet" indicates that the device reports that it is connected to the internet, but it is unable to connect to the current target server.
 - "Offline" indicates that the device reports that no network connection currently exists.
 
-**State Combination Notes:**
-- If "Online" or "Internet" is present, then one flag from "Internet Type" will also be present.
-- If the user authenticates online, and has an active connection to the server, then "Authenticated" will be included in the key list.
-- If the user authenticated offline, and no longer has a connection to the server, then neither "Authenticated" nor "OfflineAuthenticated" will be included in the key list.
-- If the user has authenticated online, and their session with the server has expired, and they still have a valid connection to the server, then neither "Authenticated" nor "OfflineAuthenticated" will be included in the key list.
+**Connection Type Group Notes:**
+- If "Online" or "Internet" is present, then either "Wifi" or "Cell" will also be present in the key list.
+
+**Authenticated State Group Notes:**
+- If the user has authenticated online, and has an active connection to the server, then "Authenticated" will be included in the key list.
+- "Authenticated" will be included in the key list, if "Online" is present in the key list, and the user's session is still valid with the target server.
+- "OfflineAuthenticated" will be included in the key list, if the user entered the app via offline authentication. 
+
 
 
 **Examples:**
