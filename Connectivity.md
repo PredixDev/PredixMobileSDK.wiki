@@ -8,13 +8,40 @@ Returns state of network connectivity and authentication of the device
 **Output:** Standard HTTP status codes, and response data JSON array of connectivity flags.
 
 Possible flags:
-* Offline
-* Online
 * Wifi
 * Cell
+* Offline
+* Online
+* Internet
 * Authenticated
 * OfflineAuthenticated
+
+The below flag groups are exclusive, and only at most one flag from each of the below groups will be present in the connectivity release returned:
+
+####Connection State:
+* Offline
+* Online
 * Internet
+
+####Connection Type:
+* Wifi
+* Cell
+
+####Authenticated State:
+* Authenticated
+* OfflineAuthenticated
+
+####Connection State Group Notes:
+- "Online" indicates that a connection to the current target server is available.
+- "Internet" indicates that the device reports that it is connected to the internet, but it is unable to connect to the current target server.
+- "Offline" indicates that the device reports that no network connection currently exists.
+
+###State Combination Notes:
+- If "Online" or "Internet" is present, then one flag from "Internet Type" will also be present.
+- If the user authenticates online, and has an active connection to the server, then "Authenticated" will be included in the key list.
+- If the user authenticated offline, and no longer has a connection to the server, then neither "Authenticated" nor "OfflineAuthenticated" will be included in the key list.
+- If the user has authenticated online, and their session with the server has expired, and they still have a valid connection to the server, then neither "Authenticated" nor "OfflineAuthenticated" will be included in the key list.
+
 
 **Examples:**
 
