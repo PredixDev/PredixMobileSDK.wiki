@@ -35,8 +35,8 @@ The below flag groups are exclusive, and only at most one flag from each of the 
 
 **Connection State Group Notes:**
 - "Online" indicates that a connection to the current target server is available.
-- "Internet" indicates that the device reports that it is connected to the internet, but it is unable to connect to the current target server.
-- "Offline" indicates that the device reports no network connection currently exists.
+- "Internet" indicates that the device reports it is connected to the internet, but that a connection cannot be established with the current target server.
+- "Offline" indicates that the device reports no network connection is currently available.
 
 **Connection Type Group Notes:**
 - If "Online" or "Internet" is present, then either "Wifi" or "Cell" will also be present in the key list.
