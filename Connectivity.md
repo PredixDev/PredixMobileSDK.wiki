@@ -7,7 +7,7 @@ Returns state of network connectivity and authentication of the device
 
 **Output:** Standard HTTP status codes, and response data JSON array of connectivity flags.
 
-Possible flags:
+**Possible flags:**
 * Offline
 * Internet
 * Online
