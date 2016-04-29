@@ -18,7 +18,7 @@ Returns state of network connectivity and authentication of the device
 
 ####Exclusive State Groups:
 
-The below flag groups are exclusive, and at most one flag from each of the below groups will be present in the connectivity result returned:
+The flags in each of the below groups are exclusive, and at most one flag from each of the groups will be present in the connectivity result returned:
 
 **Connection State:**
 * Offline
