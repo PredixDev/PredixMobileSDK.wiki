@@ -39,11 +39,11 @@ The flags in each of the below groups are exclusive, and at most one flag from e
 - "Offline" indicates that the device reports no network connection is currently available.
 
 **Connection Type Group Notes:**
-- If "Online" or "Internet" is present, then either "Wifi" or "Cell" will also be present in the key list.
+- If "Online" or "Internet" is present in the result list, then either "Wifi" or "Cell" will also be present in the result list.
 
 **Authenticated State Group Notes:**
-- "Authenticated" will be included in the key list, if "Online" is present in the key list, and the current user session is still active on the target server. (If the target server rejects the current user session as invalid, then "Authenticated" will not be included in the key list.)
-- "OfflineAuthenticated" will be included in the key list, if the user entered the app via offline authentication. 
+- "Authenticated" will be included in the result list, if "Online" is present in the result list, and the current user session is still active on the target server. (If the target server rejects the current user session as invalid, then "Authenticated" will not be included in the result list.)
+- "OfflineAuthenticated" will be included in the result list, if the user session was created via offline authentication. 
 
 
 
