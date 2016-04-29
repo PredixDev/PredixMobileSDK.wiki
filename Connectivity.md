@@ -8,11 +8,11 @@ Returns state of network connectivity and authentication of the device
 **Output:** Standard HTTP status codes, and response data JSON array of connectivity flags.
 
 Possible flags:
+* Offline
+* Internet
+* Online
 * Wifi
 * Cell
-* Offline
-* Online
-* Internet
 * Authenticated
 * OfflineAuthenticated
 
@@ -22,8 +22,8 @@ The below flag groups are exclusive, and only at most one flag from each of the 
 
 **Connection State:**
 * Offline
-* Online
 * Internet
+* Online
 
 **Connection Type:**
 * Wifi
