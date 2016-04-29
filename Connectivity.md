@@ -20,16 +20,16 @@ The below flag groups are exclusive, and only at most one flag from each of the 
 
 ####Exclusive State Groups:
 
-- Connection State:
+**Connection State:**
 * Offline
 * Online
 * Internet
 
-- Connection Type:
+**Connection Type:**
 * Wifi
 * Cell
 
-- Authenticated State:
+**Authenticated State:**
 * Authenticated
 * OfflineAuthenticated
 
