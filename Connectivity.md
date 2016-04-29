@@ -42,8 +42,7 @@ The below flag groups are exclusive, and only at most one flag from each of the 
 - If "Online" or "Internet" is present, then either "Wifi" or "Cell" will also be present in the key list.
 
 **Authenticated State Group Notes:**
-- If the user has authenticated online, and has an active connection to the server, then "Authenticated" will be included in the key list.
-- "Authenticated" will be included in the key list, if "Online" is present in the key list, and the user's session is still valid with the target server.
+- "Authenticated" will be included in the key list, if "Online" is present in the key list, and the current user session is still active on the target server. (If the target server rejects the current user session as invalid, then "Authenticated" will not be included in the key list.)
 - "OfflineAuthenticated" will be included in the key list, if the user entered the app via offline authentication. 
 
 
