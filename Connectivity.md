@@ -58,11 +58,11 @@ The below list, includes all current possible combinations of the states returne
 - Internet, Wifi|Cell, OfflineAuthenticated
     - Device is online.  Target server cannot be reached.  User was authenticated offline. 
 - Online, Wifi|Cell
-    - Device is online.  Target server can be reached.  User was authenticated online, and session no longer valid at the target server.  
+    - Device is online.  Target server can be reached.  User was authenticated online, and session is no longer valid at the target server.  
 - Online, Wifi|Cell, Authenticated
     - Device is online.  Target server can be reached.  User was authenticated online, and session is still valid at the target server.
 - Online, Wifi|Cell, OfflineAuthenticated
-    - Device is online.  Target server can be reached.  User was authenticated offline.  No replication to the server is possible.
+    - Device is online.  Target server can be reached.  User was authenticated offline (consequently, no data replication can occur with the target server, until a new user session is created.)
 
 **Examples:**
 
