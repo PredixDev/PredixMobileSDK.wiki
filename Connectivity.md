@@ -64,6 +64,8 @@ The below list, includes all current possible combinations of the states returne
 - Online, Wifi|Cell, OfflineAuthenticated
     - Device is online.  Target server can be reached.  User was authenticated offline (consequently, no data replication can occur with the target server, until a new user session is created.)
 
+_Note:_ The value "Wifi|Cell" is used in the above combination list, to indicate that either "Wifi" or "Cell" may occur in the result list, according to the detected connected network type.
+
 **Examples:**
 
 If a device is offline the response data will contain a single element: `["Offline"]`
