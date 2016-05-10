@@ -8,7 +8,7 @@ Window management service. Manages the display of webapps within the system.
 
 **Output:** Standard HTTP status codes.
 
-Extracts or or updates **appname** web app from local Couchbase database and displays **appname** app in the main view pane.
+Extracts or updates **appname** webapp, from the local Couchbase database, and displays the **appname** webapp in the main view pane.
 
 ---
 ##### Show error dialog
