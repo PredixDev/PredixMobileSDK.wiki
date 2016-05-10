@@ -47,7 +47,7 @@ The flags in each of the below groups are exclusive, and at most one flag from e
 
 **Possible State Key Combinations**
 
-The below list, includes all current possible combinations of the states returned by the connectivity API:
+The below list, includes all current possible combinations of the states returned by the connectivity API (the order of the keys in a given list, may vary from the order shown here):
 
 - Offline
     - Device is offline.  User was authenticated online.
