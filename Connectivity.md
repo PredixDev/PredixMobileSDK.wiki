@@ -18,7 +18,7 @@ Returns state of network connectivity and authentication of the device
 
 ####Exclusive State Groups:
 
-The flags in each of the below groups are exclusive, and at most one flag from each of the groups will be present in the connectivity result returned:
+The flags in each of the below groups are exclusive, and at generally one flag from each of the groups will be present in the connectivity result returned:
 
 **Connection State:**
 * Offline
@@ -39,32 +39,37 @@ The flags in each of the below groups are exclusive, and at most one flag from e
 - "Offline" indicates that the device reports no network connection is currently available.
 
 **Connection Type Group Notes:**
-- If "Online" or "Internet" is present in the result list, then either "Wifi" or "Cell" will also be present in the result list.
+- If "Online" or "Internet" is present in the result list, then either "Wifi" or "Cell" will likely also be present in the result list.
 
 **Authenticated State Group Notes:**
 - "Authenticated" will be included in the result list, if "Online" is present in the result list, and the current user session is still active on the target server. (If the target server rejects the current user session as invalid, then "Authenticated" will not be included in the result list.)
 - "OfflineAuthenticated" will be included in the result list, if the user session was created via offline authentication. 
 
-**Possible State Key Combinations**
+**Common State Key Combinations**
 
-The below list, includes all current possible combinations of the states returned by the connectivity API (the order of the keys in a given list, may vary from the order shown here):
+The below list, includes most common combinations of the states returned by the connectivity API (the order of the keys in a given list, may vary from the order shown here):
 
 - Offline
-    - Device is offline.  User was authenticated online.
+    - Device is offline.
 - Offline, OfflineAuthenticated
-    - Device is offline.  User was authenticated offline. 
+    - Device is offline. User is authenticated offline. 
 - Internet, Wifi|Cell
-    - Device is online.  Target server cannot be reached.  User was authenticated online. 
+    - Device is online.  Target server cannot be reached. 
 - Internet, Wifi|Cell, OfflineAuthenticated
-    - Device is online.  Target server cannot be reached.  User was authenticated offline. 
+    - Device has internet access, but the target server cannot be reached.  User is authenticated offline. 
 - Online, Wifi|Cell
-    - Device is online.  Target server can be reached.  User was authenticated online, and session is no longer valid at the target server.  
+    - Device is online: it has internet access and the target server can be reached. 
 - Online, Wifi|Cell, Authenticated
-    - Device is online.  Target server can be reached.  User was authenticated online, and session is still valid at the target server.
+    - Device is online.  Target server can be reached.  User currently has a valid authenticated server session. 
 - Online, Wifi|Cell, OfflineAuthenticated
-    - Device is online.  Target server can be reached.  User was authenticated offline (consequently, no data replication can occur with the target server, until a new user session is created.)
+    - Device is online.  Target server can be reached. User is authenticated offline. 
 
-_Note:_ The value "Wifi|Cell" is used in the above combination list, to indicate that either "Wifi" or "Cell" may occur in the result list, according to the detected connected network type.
+_Notes:_ 
+
+The value "Wifi|Cell" is used in the above combination list, to indicate that either "Wifi" or "Cell" may occur in the result list, according to the detected connected network type.
+
+When authenticated offline, even if a server connection becomes available, no data replication will occur with the target server until the user authenticates online, creating a session on the server.
+
 
 **Examples:**
 
