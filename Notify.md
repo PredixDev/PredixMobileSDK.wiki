@@ -81,7 +81,7 @@ Unsubscribes from **notificationName** notification.
 
 **URL:** _http://pmapi/notify/events/_**notificationName**
 
-**Output:** HTTP status code 200 if the **notificationName** notification is subscribed, otherwise status code 404.
+**Output:** HTTP status code 200 if the **notificationName** notification is subscribed, otherwise status code 404. Returns no data.
 
 ---
 
