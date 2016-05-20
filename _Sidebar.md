@@ -14,6 +14,7 @@
 * [[TouchId]]
 * [[User Information]]
 * [[User Settings]]
+* [[Version]]
 * [[Window]]
 
 **iOS SDK**
