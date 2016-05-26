@@ -128,7 +128,7 @@ This query definition will result in a returned JSON object like:
       "total_rows": 6
     }
 
-We can see here that our original document id are associated with the latest draft data. No special handling is needed when data does not have a draft, and this type of map/reduce pattern can be very efficient.
+We can see here that our original document ids are associated with the latest draft data. No special handling is needed when data does not have a draft, and this type of map/reduce pattern can be very efficient.
 
 A similar technique could be used to return just the id of the deepest level draft document, or other manipulations.
 
