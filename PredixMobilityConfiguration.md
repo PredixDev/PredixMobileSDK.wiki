@@ -6,7 +6,11 @@ The PredixMobilityConfiguration class contains configuration interfaces and meth
 called to load the SDK's initial configuration. Since this sets default logging levels, ideally this is called as early as possible in the app startup process. If it is not called by the time the PredixMobilityManager.startApp() method is called, it will be called at that time.
 
 ---
+#####appendDataViewDefinition(viewName: String, version: String, mapFunction:(properties: [String : AnyObject], emit: (AnyObject, AnyObject?)->())->(), reduceFunction: ((keys: [AnyObject], values: [AnyObject], re: Bool) -> (AnyObject))?)
+
 #####appendDataViewDefinition(viewName: String, version: String, mapFunction:(properties: [String : AnyObject], emit: (AnyObject, AnyObject?)->())->())
+
+#####appendDataViewDefinition(viewDefinition: ViewDefinition)
 
 Used to create data views for querying data documents within the application.
 
@@ -14,11 +18,15 @@ Used to create data views for querying data documents within the application.
 
     http://pmapi/cdb/~/_design/foo/_view/bar
 
-* version: Version number of the view. Must be changed if the code within the mapFunction changes.
+* version: Version number of the view. Must be changed if the code within the mapFunction or reduceFunction changes.
 
 * mapFunction: closure that defines the view, and will be called during indexing. The properties parameter will include the data document. For every call to the emit function, an indexed key (first parameter) and value (second parameter) will be created. Keys can then be used to filter (query) the view. In addition to primative types, both keys and values can also be arrays. Arrays as values are very useful is can allow multiple values to be returned when querying the view, preventing the need to retrieve an entire document when only a few values are needed.
 
-Example:
+* reduceFuntion: closure that, if included, is run against the data returned from the view query. This closure can then be used to further massage the data before returning it to the caller.
+
+[MapReduce](https://en.wikipedia.org/wiki/MapReduce) is a common pattern.
+
+**Examples:**
 
     PredixMobilityConfiguration.appendDataViewDefinition("myviews/documents_by_type", version: "1", mapFunction: { (properties, emit) -> () in
         if let type = properties["type"] as? String
@@ -36,6 +44,93 @@ Then a subsequent query:
     http://pmapi/cdb/~/_design/myviews/_view/documents_by_type?key=%22test%22
 
 would return all documents that contained a "type" field, that were not flagged for deletion, where the value of the "type" field was "test". The returned rows would contain only the id, and type field, no additional values.
+
+######*Using Map/Reduce to return draft documents when they exist*
+Consider this scenario, you have a document to update, but the update may fail due to backend approval rules or processes. This approval may take time, and during this process you want the user that made the change to see the updated data, but other users should not. Using the [CQRS](http://martinfowler.com/bliki/CQRS.html) pattern, and Map/Reduce in a few views, is one way to acheive this:
+
+First, to update a document, using CQRS pattern, you're going to create a seperate command document. This will be the message to a backend command processor to validate and perform the update. Secondly, create a draft document, which will be a copy of the original document, and the changes being requested in the command. This draft document should have the same _id as the original document, plus a suffix to identify it as a draft, like "_DRAFT". Extrapolating this pattern further, you could make additional updates to the same document, by further appending the draft suffix, and creating additional command documents. These draft documents should be assigned a channel private to the user, so while the documents will replicate to the server, they will not be distributed to any other users.
+
+So, using this pattern, you will have data that looks like this:
+
+    {"_id": "doc_fruit", "data": "apple", "channel" : "everyone"},
+    {"_id": "doc_fruit_DRAFT", "data": "orange", "channel" : "user"},
+    {"_id": "doc_fruit_DRAFT_DRAFT", "data": "banana", "channel" : "user"},
+    {"_id": "doc_furniture", "data": "chair", "channel" : "everyone"},
+    {"_id": "doc_furniture_DRAFT", "data": "table", "channel" : "user"},
+    {"_id": "doc_color", "data": "blue", "channel" : "everyone"}
+
+Let's assume our UI needs to display our _id field, and the data field:
+
+    ID              Data
+    -------------   --------
+    doc_fruit       banana
+    doc_furiture    table
+    doc_color       blue
+
+A view with a map/reduce defined like this can acheive this:
+
+    PredixMobilityConfiguration.appendDataViewDefinition("views/get_id", version: "1.0", 
+      mapFunction: { (properties, emit) in
+    	  // This emit gives us keys of the "_id" field, and values of the "data" field
+          emit(properties["_id"]!, properties["data"]) 
+      }
+      reduceFunction: { (keys, values, re) -> (AnyObject) in
+
+          // our return data is a an array of dictionaries
+          var returnData : [[String : String]] = []
+
+          // keys and values are parallel arrays, containing data from above emit
+          // convert these from AnyObject arrays to String arrays to allow easier processing below
+          if let stringKeys = keys as? [String], dictValues = values as? [String]
+          {
+              var ndx = 0
+              //loop through the arrays, identifying the first and last documents with matching ids
+              while ndx < stringKeys.count
+              {
+                  var skip = ndx
+                  while skip < stringKeys.count - 1 && stringKeys[skip].stringByAppendingString(DraftIdSuffix) == stringKeys[skip + 1]
+                  {
+                      skip += 1
+                  }
+
+                  //create a dictionary with the original id, and the last draft data
+                  let dic : [String : String] = ["id" : stringKeys[ndx], "data" : dictValues[skip]]
+                  returnData.append(dic)
+                  ndx = skip + 1
+              }
+          }
+          return returnData 
+    })
+
+This query definition will result in a returned JSON object like:
+
+    {
+      "offset": 0,
+      "rows": [
+        {
+          "key": null,
+          "value": [
+            {
+              "id": "doc_color",
+              "data": "blue"
+            },
+            {
+              "id": "doc_fruit",
+              "data": "banana"
+            },
+            {
+              "id": "doc_furniture",
+              "data": "table"
+            }
+          ]
+        }
+      ],
+      "total_rows": 6
+    }
+
+We can see here that our original document id are associated with the latest draft data. No special handling is needed when data does not have a draft, and this type of map/reduce pattern can be very efficient.
+
+A similar technique could be used to return just the id of the deepest level draft document, or other manipulations.
 
 ######*Full Text Search views:*
 A view can be setup to allow for full text searching in string fields. The class FullTextSearch has a static function, createKey. If the output of this function is used as the first parameter of the emit function, the resulting view will be a full text search view.
