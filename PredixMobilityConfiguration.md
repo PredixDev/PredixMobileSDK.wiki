@@ -20,9 +20,9 @@ Used to create data views for querying data documents within the application.
 
 * version: Version number of the view. Must be changed if the code within the mapFunction or reduceFunction changes.
 
-* mapFunction: closure that defines the view, and will be called during indexing. The properties parameter will include the data document. For every call to the emit function, an indexed key (first parameter) and value (second parameter) will be created. Keys can then be used to filter (query) the view. In addition to primative types, both keys and values can also be arrays. Arrays as values are very useful is can allow multiple values to be returned when querying the view, preventing the need to retrieve an entire document when only a few values are needed.
+* mapFunction: closure that defines the view, and will be called during indexing. The properties parameter will include the data document. For every call to the emit function, an indexed key (first parameter) and value (second parameter) will be created. Keys can then be used to filter (query) the view. In addition to primitive types, both keys and values can also be arrays. Arrays as values are very useful is can allow multiple values to be returned when querying the view, preventing the need to retrieve an entire document when only a few values are needed.
 
-* reduceFuntion: closure that, if included, is run against the data returned from the view query. This closure can then be used to further massage the data before returning it to the caller.
+* reduceFunction: closure that, if included, is run against the data returned from the view query. This closure can then be used to further massage the data before returning it to the caller.
 
 [MapReduce](https://en.wikipedia.org/wiki/MapReduce) is a common pattern.
 
