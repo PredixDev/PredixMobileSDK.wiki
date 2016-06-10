@@ -297,6 +297,9 @@ The file URL for data specific to the logged in user
 * #####keychainAccessGroup
 If set, all keychain access will use this Keychain access group
 
+* #####keychainKeyPrefix
+A prefix used for all Keychain items. Defaults to the application's bundle id.
+
 * #####versionInfo
 String of version information for SDK and dependent libraries
 
@@ -309,5 +312,8 @@ sets whether or not the SDK will by default log all HTTP requests detected withi
 * #####dataViewDefinitions
 An array of view definitions, consisting of a  view name, version, and closure that maps the view. The method **appendDataViewDefinition(...)** is a helper method to append new definitions to this array.
 
-
+* #####displaySeriousErrorPopup
+A closure with the definition: (errorMessage: String, onRetry: () -> ())->()
+This closure allows the implementation of the non-web based serious error pages to be overridden.
+In iOS the default implemenation shows a UIAlertController with the error details. In the macOS version of the SDK there is no default implmentation. MacOS containers must include a web-based serious error page, or should implement this closure.
 
