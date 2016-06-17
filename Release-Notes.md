@@ -1,1 +1,1 @@
-* [Release Notes: Sprint Argent-01 2016 June 16](https://github.com/PredixDev/PredixMobileSDK/wiki/Sprint_Argent-01_2016June16)
+* [Release Notes: Sprint Argent-01 2016 June 16](https://github.com/PredixDev/PredixMobileSDK/wiki/Sprint-Argent-01-2016-June-16)
