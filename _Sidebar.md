@@ -1,7 +1,9 @@
 **Intro**
 *[[Home]]
-**Release Nostes
-*[Home](https://github.com/PredixDev/PredixMobileSDK/wiki/Release-Notes)
+
+**Release Notes**
+* [[Release-Notes]]
+
 **Services**
 * [[Authentication]]
 * [[Boot]]
