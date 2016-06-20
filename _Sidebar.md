@@ -2,7 +2,7 @@
 *[[Home]]
 
 **Release Notes**
-* [[Release-Notes]]
+* [[Release-Notes---What's-New]]
 
 **Services**
 * [[Authentication]]
