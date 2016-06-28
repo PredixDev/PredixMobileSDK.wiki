@@ -34,4 +34,3 @@
 **iOS Examples**
 * [[Download Status Example]]
 
-**Architecture**
