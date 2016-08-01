@@ -1,10 +1,6 @@
 **Intro**
 *[[Home]]
 
-**Release Notes**
-* [[Release-Notes---What's-New]]
-* [[Release-Notes---What's-Next]]
-
 **Services**
 * [[Authentication]]
 * [[Boot]]
