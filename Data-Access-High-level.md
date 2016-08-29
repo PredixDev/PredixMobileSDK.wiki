@@ -95,20 +95,6 @@ A replication status after a problem:
 **Output:** Standard HTTP status codes and JSON of properties from document with id of **documentId**.
 
 ---
-#####Document attachment retrieval
-**Method:** _GET_
-
-**URL:** _http://pmapi/db/_**databaseName**_/attachments/_**documentId**
-
-**Output:** Standard HTTP status codes and JSON indicating success and path of attachment file:
-
-    {
-        "ok" : "true"
-        "attachments_path" : "root_path_to_unzipped_attachments"
-    }
-
-
----
 #####Document retrieval by type
 **Method:** _GET_
 
@@ -126,6 +112,20 @@ A replication status after a problem:
 **Output:** Standard HTTP status codes.
 
 Closes the local Couchbase manager and cleans up all associated objects. Any replication is stopped and replication objects are cleaned up.
+
+---
+#####Document attachment retrieval
+**Method:** _GET_
+
+**URL:** _http://pmapi/db/_**databaseName**_/attachments/_**documentId**
+
+**Output:** Standard HTTP status codes and JSON indicating success and path of attachment file:
+
+    {
+        "ok" : "true"
+        "attachments_path" : "root_path_to_unzipped_attachments"
+    }
+
 
 ---
 #####Adding attachments
