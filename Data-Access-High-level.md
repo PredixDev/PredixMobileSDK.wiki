@@ -139,7 +139,7 @@ Closes the local Couchbase manager and cleans up all associated objects. Any rep
 
 * **contenttype:**  MIME Content type of attachment
 * **name:** Optional name to use for attachment. Defaults to filename in URL if not provided
-* **url:** URL of attachment.  (Note: On iOS, can be a local or remote URL).
+* **url:** URL of attachment.  (Note: On iOS, can be a local or remote URL, e.g. file://, http://, etc.).
 
 _**OR**_
 
