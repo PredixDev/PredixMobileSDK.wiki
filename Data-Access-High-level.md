@@ -136,7 +136,7 @@ Closes the local Couchbase manager and cleans up all associated objects. Any rep
 **Input:** HTTP Body contains dictionary with following key/values:
 
 * **contenttype:**  MIME Content type of attachment
-* **url:** URL (local or remote) of attachment  
+* **url:** URL of attachment.  (Note: On iOS, can be a local or remote URL).
 * **name:** Optional name to use for attachment. Defaults to filename in URL if not provided
 
 _**OR**_
@@ -145,6 +145,7 @@ _**OR**_
 
 **Input:** HTTP Body contains raw binary data of attachment
 
+###### Query String Parameters:
 * **contenttype:**  MIME Content type of attachment
 * **name:** Name to use for attachment.
 
