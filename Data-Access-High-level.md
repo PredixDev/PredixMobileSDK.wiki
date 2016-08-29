@@ -134,6 +134,7 @@ Closes the local Couchbase manager and cleans up all associated objects. Any rep
 **URL:** _http://pmapi/db/_**databaseName**_/attachments/_**documentId**
 
 **Input:** HTTP Body contains dictionary with following key/values:
+**Note:** The request header "Content-Type" should be set to the value "application/json" (e.g. "Content-Type: application/json")
 
 * **contenttype:**  MIME Content type of attachment
 * **name:** Optional name to use for attachment. Defaults to filename in URL if not provided
@@ -144,6 +145,7 @@ _**OR**_
 **URL:** _http://pmapi/db/_**databaseName**_/attachments/_**documentId**?contenttype=_type_&name=_name.ext_
 
 **Input:** HTTP Body contains raw binary data of attachment
+**Note:** The request header "Content-Type" should be set to the value "application/octet-stream" (e.g. "Content-Type: application/octet-stream")
 
 ###### Query String Parameters:
 * **contenttype:**  MIME Content type of attachment
