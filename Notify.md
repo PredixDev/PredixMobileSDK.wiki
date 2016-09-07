@@ -31,7 +31,7 @@ Assume a notification exists called "SomeNotification" this notification include
 -
     Example Case 2:  
     Request-> http://pmapi/notify/events/SomeNotification
-      POST data: { "script" : "myFunction({}, "static_parameter");" }
+      POST data: { "script" : "myFunction({}, \"static_parameter\");" }
     Result call -> myFunction(["foo", "bar"], "static_parameter");
 -
     Example Case 3:  
