@@ -1,11 +1,34 @@
 ####Description: Window Service
-Window management service. Manages the display of webapps within the system.
+Window management service. Manages the display of web apps within the system.
+##### Load web app by appnameID
+**Method:** _POST_
 
-##### Load web app
+**URL:** _http://pmapi/window/pane?webapp=_**appnameID**
+Use the `pm webapps` command to obtain the ID. For example:
+```
+$ pm webapps
+    Name                          Version   Channel                                
+    pm-minimal-app                0.0.1     webapp-pm-minimal-app_0_0_1            
+    OK
+```
+##### Load web app by appname
 **Method:** _POST_
 
 **URL:** _http://pmapi/window/pane?webapp=_**appname**
 
+If using `appname` for the API call, your `app.json` file's dependencies must contain your web app name and version. For example:
+```
+  {
+    "name": "FunctionalTestSuite",
+    "version": "1.0.0",
+
+    "starter": "e2e-app-test",
+    "dependencies": {
+        "e2e-app-test": "0.0.1",
+        "webapp-pm-minimal-app": "0.0.1"
+     }
+}
+```
 **Output:** Standard HTTP status codes.
 
 Extracts or updates **appname** webapp, from the local Couchbase database, and displays the **appname** webapp in the main view pane.
