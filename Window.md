@@ -1,6 +1,6 @@
-####Description: Window Service
+###Description: Window Service
 Window management service. Manages the display of web apps within the system.
-##### Load web app by appnameID
+#### Load web app by appnameID
 **Method:** _POST_
 
 **URL:** _http://pmapi/window/pane?webapp=_**appnameID**
@@ -11,7 +11,7 @@ $ pm webapps
     pm-minimal-app                0.0.1     webapp-pm-minimal-app_0_0_1            
     OK
 ```
-##### Load web app by appname
+#### Load web app by appname
 **Method:** _POST_
 
 **URL:** _http://pmapi/window/pane?webapp=_**appname**
@@ -34,7 +34,7 @@ If using `appname` for the API call, your `app.json` file's dependencies must co
 Extracts or updates **appname** webapp, from the local Couchbase database, and displays the **appname** webapp in the main view pane.
 
 ---
-##### Show error dialog
+#### Show error dialog
 **Method:** _POST_
 
 **URL:** _http://pmapi/window/showseriouserrorpage_
@@ -65,7 +65,7 @@ This will result in an alert dialog displaying the message "A truly horrible, un
 This will result in an alert dialog displaying the message "An error occurred". When the user taps the button, the system will POST to the Window service to load the webapp "myerrorapp".
 
 ---
-##### Native Spinner Control
+#### Native Spinner Control
 **Method:** _POST_
 
 **URL:** _http://pmapi/window/spinner_
