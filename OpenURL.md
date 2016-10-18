@@ -1,5 +1,9 @@
 ####Description: Opens URL on device external to app
+
+
 This service is available on the iOS, MacOS, and Electron for Windows platforms.
+
+
 **Method:** _POST_
 
 **URL:** _http://pmapi/openurl_
