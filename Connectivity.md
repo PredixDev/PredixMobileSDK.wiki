@@ -38,7 +38,7 @@ The flags in each of the below groups are exclusive, and at generally one flag f
 **Connection Type Group Notes:**
 - If "Online" or "Internet" is present in the result list, then either "Wifi" or "Cell" will likely also be present in the result list, but may not, depending on the platform, if the connection type cannot be determined.
 
-**Authenticated State Group Notes:**
+**Authenticated State Notes:**
 - "Authenticated" will be included in the result list, if "Online" is present in the result list, and the current user session is still active on the target server. (If the target server rejects the current user session as invalid, then "Authenticated" will not be included in the result list.)
 - "OfflineAuthenticated" will be included in the result list, if the user session was created via offline authentication. 
 
