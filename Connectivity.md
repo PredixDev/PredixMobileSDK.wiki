@@ -29,9 +29,6 @@ The flags in each of the below groups are exclusive, and at generally one flag f
 * Wifi
 * Cell
 
-**Authenticated State:**
-* Authenticated
-* OfflineAuthenticated
 
 **Connection State Group Notes:**
 - "Online" indicates that a connection to the current target server is available.
@@ -39,11 +36,13 @@ The flags in each of the below groups are exclusive, and at generally one flag f
 - "Offline" indicates that the device reports no network connection is currently available.
 
 **Connection Type Group Notes:**
-- If "Online" or "Internet" is present in the result list, then either "Wifi" or "Cell" will likely also be present in the result list.
+- If "Online" or "Internet" is present in the result list, then either "Wifi" or "Cell" will likely also be present in the result list, but may not, depending on the platform, if the connection type cannot be determined.
 
 **Authenticated State Group Notes:**
 - "Authenticated" will be included in the result list, if "Online" is present in the result list, and the current user session is still active on the target server. (If the target server rejects the current user session as invalid, then "Authenticated" will not be included in the result list.)
 - "OfflineAuthenticated" will be included in the result list, if the user session was created via offline authentication. 
+
+Authenticated and OfflineAuthenticated states are independent. It is possible to have both Authenticated and OfflineAuthenticated states active at the same time.
 
 **Common State Key Combinations**
 
