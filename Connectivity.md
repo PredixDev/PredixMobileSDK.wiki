@@ -41,8 +41,7 @@ The flags in each of the below groups are exclusive, and at generally one flag f
 **Authenticated State Notes:**
 - "Authenticated" will be included in the result list, if "Online" is present in the result list, and the current user session is still active on the target server. (If the target server rejects the current user session as invalid, then "Authenticated" will not be included in the result list.)
 - "OfflineAuthenticated" will be included in the result list, if the user session was created via offline authentication. 
-
-Authenticated and OfflineAuthenticated states are independent. It is possible to have both Authenticated and OfflineAuthenticated states active at the same time.
+- "Authenticated" and "OfflineAuthenticated" states are independent. It is possible to have both "Authenticated" and "OfflineAuthenticated" states active at the same time.
 
 **Common State Key Combinations**
 
