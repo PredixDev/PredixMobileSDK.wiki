@@ -48,8 +48,11 @@ _Note in the above case, parameters were supplied, but not the {} token, so the 
 -
 Subscribing to notifications of Document changes:
 
-http://pmapi/notify/events/DocumentChangedNotification/**docid**
+Use this api request to subscribe to call a javascript function whenever a document specified by docid is changed. 
 
+Request-> http://pmapi/notify/events/DocumentChangedNotification/myCouchbaseDocId
+  POST data: { "script" : "myFunction({}, {notificationName});" }
+Result call -> myFunction({“_id”:”myCouchbaseDocId”, “name":”foo”, “value”:”bar"}, "DocumentChangedNotification”);
 ---
 **Method:** _DELETE_
 
