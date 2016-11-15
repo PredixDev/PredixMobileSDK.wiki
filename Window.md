@@ -4,12 +4,19 @@ Window management service. Manages the display of web apps within the system.
 **Method:** _POST_
 
 **URL:** _http://pmapi/window/pane?webapp=_**appnameID**
-Use the `pm webapps` command to obtain the ID. For example:
+Use the `pm apps -w` command to obtain the ID. The ID is in the Channel column in the output.
 ```
-$ pm webapps
-    Name                          Version   Channel                                
-    pm-minimal-app                0.0.1     webapp-pm-minimal-app_0_0_1            
-    OK
+$ pm apps -w
+┌──────────┬──────────────────────────────┬──────────┬────────────────────────────────────────┐
+│ Type     │ Name                         │ Version  │ Channel                                │
+├──────────┼──────────────────────────────┼──────────┼────────────────────────────────────────┤
+│ PM-APP   │ ContinuousLocation           │ 1.0      │ app-ContinuousLocation_1_0             │
+│          │                              │          │                                        │
+├──────────┼──────────────────────────────┼──────────┼────────────────────────────────────────┤
+│ WEB-APP  │ continuouslocation-webapp    │ 0.0.1    │ webapp-continuouslocation-webapp_0_0_1 │
+├──────────┼──────────────────────────────┼──────────┼────────────────────────────────────────┤
+ 
+
 ```
 #### Load web app by appname
 **Method:** _POST_
