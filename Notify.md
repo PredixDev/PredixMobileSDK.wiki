@@ -1,6 +1,6 @@
 ##Description: Notify Service
 
-Allows subscription and unsubscription from System Event Notifications and Local Notifications. (Local Notifications supported for iOS only.)
+Allows subscription and unsubscription from System Event Notifications and Local Notifications. (Local Notifications are not supported for Electron.)
 
 ##System Event Notifications
 
