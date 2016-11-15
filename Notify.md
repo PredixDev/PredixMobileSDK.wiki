@@ -51,7 +51,8 @@ Use this api request to subscribe to call a javascript function whenever a docum
 
 Request-> http://pmapi/notify/events/DocumentChangedNotification/myCouchbaseDocId
   POST data: { "script" : "myFunction({}, {notificationName});" }
-Result call -> myFunction({“_id”:”myCouchbaseDocId”, “name":”foo”, “value”:”bar"}, "DocumentChangedNotification”);
+Result call -> myFunction({“documentID”:”myCouchbaseDocId”, “fromReplication”:false, “revisionID”:”2-398df29a31473c”, “isCurrentRevision”:true, ”inConflict”:false, “value”:”bar”}, “DocumentChangedNotification/myCouchbaseDocId")
+
 ```
 ---
 ###Method: _DELETE_
