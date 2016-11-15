@@ -1,10 +1,10 @@
-####Description: Notify Service
+##Description: Notify Service
 
 Allows subscription and unsubscription from System Event Notifications and Local Notifications. (Local Notifications supported for iOS only.)
 
-####System Event Notifications
+##System Event Notifications
 
-**Method:** _POST_
+###Method: _POST_
 
 **URL:** _http://pmapi/notify/events/_**notificationName**
 
@@ -20,7 +20,7 @@ Tokens `{}` and `{notificationName}` can be used to control the script parameter
 
 **Output:** Standard HTTP status codes.
 
-**Examples:**
+**_POST_ Examples:**
 
 Assume a notification exists called "SomeNotification" this notification includes a data of an array with values "foo" and "bar"
 
@@ -45,16 +45,16 @@ Assume a notification exists called "SomeNotification" this notification include
     Result call -> myFunction("SomeNotification");
 _Note in the above case, parameters were supplied, but not the {} token, so the notification object is not returned_
 
--
-Subscribing to notifications of Document changes:
-
+```
+Example Case 5: Subscribing to notifications of Document changes
 Use this api request to subscribe to call a javascript function whenever a document specified by docid is changed. 
 
 Request-> http://pmapi/notify/events/DocumentChangedNotification/myCouchbaseDocId
   POST data: { "script" : "myFunction({}, {notificationName});" }
 Result call -> myFunction({“_id”:”myCouchbaseDocId”, “name":”foo”, “value”:”bar"}, "DocumentChangedNotification”);
+```
 ---
-**Method:** _DELETE_
+###Method: _DELETE_
 
 **URL:** _http://pmapi/notify/events_
 
@@ -72,7 +72,7 @@ Unsubscribes from all currently subscribed notifications.
 Unsubscribes from **notificationName** notification.
 
 ---
-**Method:** _GET_
+###Method: _GET_
 
 **URL:** _http://pmapi/notify/events_
 
@@ -88,9 +88,9 @@ Unsubscribes from **notificationName** notification.
 
 ---
 
-####Local Notifications
+##Local Notifications
 
-**Method:** _POST_
+###Method: _POST_
 
 **URL:** _http://pmapi/notify/attime_
 
@@ -128,7 +128,7 @@ An additional element **notificationId** will be added to the payload dictionary
     No result call will be made, but if the application is backgrounded the notification "Reminder!" will appear.
 
 ---
-**Method:** _GET_
+###Method: _GET_
 
 **URL:** _http://pmapi/notify/attime_
 
@@ -140,7 +140,7 @@ An additional element **notificationId** will be added to the payload dictionary
     Response: [{"script" : "myFunction", "date" : "2015-10-18T11:00:00-07:00", "prompt" : "Time is up", "additional" : "value", "notificationId" : "abc123"}, {"script" : "myFunction", "date" : "2015-10-18T11:30:00-07:00", "prompt" : "Another reminder", "notificationId" : "def456"}]
 
 ---
-**Method:** _DELETE_
+###Method: _DELETE_
 
 **URL:** _http://pmapi/notify/attime_
 
