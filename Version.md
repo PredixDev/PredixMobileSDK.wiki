@@ -51,7 +51,7 @@ The Android SDK will not include these keys:
 * application_bundle_id
 * application_build_version
 
-The Java SDK will not include these keys:
+Platforms built with Java SDK will not include these keys by default:
 * electron_version
 * application_version
 * application_bundle_id
