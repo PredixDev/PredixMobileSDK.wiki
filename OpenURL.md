@@ -12,7 +12,10 @@ This service is available on the iOS, MacOS, and Electron for Windows platforms.
 
 Dictionary must contain element: url
 
-**Output:** Standard HTTP status codes only. No data returned.
+**Output:** 
+No data returned. 
+Status code 200 if successful.
+Status code 500 if the provided URL cannot be opened by any process/app on the device.
 
 ---
 **Example Input JSONs**
