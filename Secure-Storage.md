@@ -14,7 +14,7 @@ JSON Dictionary containing elements:
 * *promptToRead* : Optional string. If provided, the value stored will not be retrievable without providing authentication. This prompt will appear in the authentication UI.
 
 **Output:**   
-200 - storage successful    
+201 - storage successful    
 400 - Invalid request, usually incorrect JSON    
 500 - Unable to store value. This can happen if you provided promptToRead on device that does not support authentication.    
 
