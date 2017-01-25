@@ -22,11 +22,73 @@ Declaring _wait_ will cause the DBService to not be complete until initial repli
 Replication will be automatically started, and will continue as long as the device has connectivity and is authenticated. If connectivity and/or authentication is lost, replication will resume once connectivity and authentication is reestablished. _See [Connectivity Service](./Connectivity-Service)_
 
 ---
+**Method:** _PUT_
+
+**URL:** _http://pmapi/db/_**databaseName**_/replication/pull
+
+**Input:** JSON dictionary specifying the service-side channels to add or remove from replication restrictions:
+
+    {
+        "add" : ["channelOne", "channelTwo"]
+        "remove" : ["channelThree", "channelFour"]
+    }
+
+Alternatively the boolean value **removeall**: 
+
+    {
+        "removeall" : true
+    }
+
+Either **add**, **remove** or both, or the **removeall** parameter must be included.
+
+If **removeall** is included and true, and **add** or **remove** is also included, the **add** or **remove** will be ignored and all channels will be removed from the restrictions.
+
+If **removeall** is included and not true, and **add** or **remove** is also included, the **removeall** will be ignored, and the **add** or **remove** values will be used to configure the channel restrictions.
+
+If pull channels are configured before initial replication is setup (see POST above) then the channel configuration provided will be used for the default configuration when replication is first established.
+
+**Output:**  HTTP Status codes:
+- 200 (OK) if inputs are valid, and the channels configuration operation was successful. 
+- 400 (Bad Request) if the input dictionary was missing, invalid, or did not contain expected parameters.
+   
+**A word about channel configuration**
+
+Adding channels *restricts* the documents that are sent from the server to the client to only those documents associated with the configured channels. If no channels are configured, the user will receive all documents to which they have access. Because documents such as the pm-app document and the web-app documents are used in the general control of Predix Mobile, take care if using this channel restriction as you could cause the system to not replicate critical documents the system needs to function.
+
+---
+**Method:** _PUT_
+
+**URL:** _http://pmapi/db/_**databaseName**_/replication/push
+
+**Input:** JSON dictionary specifying the client-side filter to use in determing what documents to send to the server.
+
+    {
+        "filter" : "myFilter"
+        "parameters" : {"someKey", "someValue"}
+    }
+
+The **filter** parameter is required, the **parameters** parameter may be included.
+
+The **filter** parameter is the name of the filter, as defined within the Container code. The filter name must be predefined in the native code in order to use the filter.
+
+The **parameters** parameter is supplied to the filter code when determining if a document should be replication from the client to the server.
+
+**Output:**  HTTP Status codes:
+- 200 (OK) if inputs are valid, and the filter configuration operation was successful. 
+- 400 (Bad Request) if the input dictionary was missing, invalid, did not contain expected parameters, or if the named **filter** was not defined in the native container code.
+
+---
 **Method:** _GET_
 
 **URL:** _http://pmapi/db/_**databaseName**_/replication_
 
-**Output:** Standard HTTP status codes. 404 if Replication has not been configured yet. JSON dictionary containing information about replication status. Dictionary will contain two top-level elements: **push** and **pull** for the two replication directions. Each top-level element will contain a dictionary containing **status**, **changesCount**, and **completedChangesCount**. Optionally, if there have been recent replication errors there may be the elements **lastErrorCode** and **lastErrorDescription**.
+**Output:** Standard HTTP status codes. 404 if Replication has not been configured yet. JSON dictionary containing information about replication status. Dictionary will contain two top-level elements: **push** and **pull** for the two replication directions. Each top-level element will contain a dictionary containing **status**, **changesCount**, and **completedChangesCount**.
+
+Optionally, if there have been recent replication errors there may be the elements **lastErrorCode** and **lastErrorDescription**.
+
+If a Push replication filter has been configured the **push** section will have the element **filter** and if parameters for that filter have been configured, **parameters**
+
+If a list of Pull replication channels have been configured, the **pull** section will have a string array **channels** element
 
 Possible values for the **status** element are:
 
@@ -85,6 +147,25 @@ A replication status after a problem:
                   "lastErrorDescription" : "This is a description of the pull error"
                }
     }
+
+A normal replication status when push filters, and pull channels have been configured
+
+    {
+      "push" : {
+                  "status" : "Idle",
+                  "changesCount" : "0",  
+                  "completedChangesCount" : "0",
+                  "filter" : "MyFilter",
+                  "parameters" : {"parameterOne" : "someValue"}
+               }
+      "pull" : {
+                  "status" : "Idle",
+                  "changesCount" : "0",  
+                  "completedChangesCount" : "0",
+                  "channels" : ["channelOne", "channelTwo"]
+               }
+    }
+
 
 ---
 #####Document retrieval
