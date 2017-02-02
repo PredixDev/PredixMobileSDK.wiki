@@ -60,6 +60,8 @@ Adding channels *restricts* the documents that are sent from the server to the c
 
 **URL:** _http://pmapi/db/_**databaseName**_/replication/push
 
+Sets the active filter and parameters. Only one filter can be active at a time.
+
 **Input:** JSON dictionary specifying the client-side filter to use in determing what documents to send to the server.
 
     {
@@ -76,6 +78,8 @@ The **parameters** parameter is supplied to the filter code when determining if 
 **Output:**  HTTP Status codes:
 - 200 (OK) if inputs are valid, and the filter configuration operation was successful. 
 - 400 (Bad Request) if the input dictionary was missing, invalid, did not contain expected parameters, or if the named **filter** was not defined in the native container code.
+
+Filters are used to restrict what data is sent from the client to the server, a complement of channels. As such, filters should be used with caution, as if they are used incorrectly they could prevent needed information from flowing to the server.
 
 ---
 **Method:** _GET_
