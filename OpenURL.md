@@ -1,7 +1,7 @@
 ####Description: Opens URL on device external to app
 
 
-This service is available on the iOS, MacOS, and Electron for Windows platforms.
+This service is available on the iOS, MacOS, Android, and Java platforms as an optional service.
 
 
 **Method:** _POST_
