@@ -16,9 +16,9 @@ Returns state of network connectivity and authentication of the device
 * Authenticated
 * OfflineAuthenticated
 
-####Exclusive State Groups:
+####State Groups:
 
-The flags in each of the below groups are exclusive, and at generally one flag from each of the groups will be present in the connectivity result returned:
+Generally, one flag from each of the groups will be present in the connectivity result returned:
 
 **Connection State:**
 * Offline
@@ -29,6 +29,9 @@ The flags in each of the below groups are exclusive, and at generally one flag f
 * Wifi
 * Cell
 
+**Authenticated State:**
+* Authenticated
+* OfflineAuthenticated
 
 **Connection State Group Notes:**
 - "Online" indicates that a connection to the current target server is available.
@@ -38,10 +41,10 @@ The flags in each of the below groups are exclusive, and at generally one flag f
 **Connection Type Group Notes:**
 - If "Online" or "Internet" is present in the result list, then either "Wifi" or "Cell" will likely also be present in the result list, but may not, depending on the platform, if the connection type cannot be determined.
 
-**Authenticated State Notes:**
-- "Authenticated" will be included in the result list, if "Online" is present in the result list, and the current user session is still active on the target server. (If the target server rejects the current user session as invalid, then "Authenticated" will not be included in the result list.)
+**Authenticated State Group Notes:**
+- "Authenticated" will be included in the result list, if "Online" is present in the result list, and the current user session is still active on the target server.  (If the target server rejects the current user session as invalid, then "Authenticated" will not be included in the result list.)
 - "OfflineAuthenticated" will be included in the result list, if the user session was created via offline authentication. 
-- "Authenticated" and "OfflineAuthenticated" states are independent. It is possible to have both "Authenticated" and "OfflineAuthenticated" states active at the same time.
+- "Authenticated" and "OfflineAuthenticated" states are independent.  It is possible to have both "Authenticated" and "OfflineAuthenticated" states active at the same time.
 
 **Common State Key Combinations**
 
@@ -71,10 +74,10 @@ When authenticated offline, even if a server connection becomes available, no da
 
 **Examples:**
 
-If a device is offline the response data will contain a single element: `["Offline"]`
+If a device is offline, and the device reports that no network connection is available, the response data will include: `["Offline"]`
 
-If a device cannot access it's configured server, but can access the internet in general the response data will contain "Internet" but not "Online", i.e.: `["Internet", "Wifi"]`
+If a device cannot access it's configured server, but can access the internet in general, the response data will include "Internet" but not "Online", i.e.: `["Internet", "Wifi"]`
 
-If a device is online via Wifi, but the user is not authenticated the response data would be: `["Online", "Wifi"]`
+If a device is online via Wifi, but the user is not authenticated, the response data will include: `["Online", "Wifi"]`
 
-If a device is online via Cell, with an authenticated user the response data would be: `["Online", "Cell", "Authenticated"]`
+If a device is online via Cell, with an online-authenticated user session, the response data will include: `["Online", "Cell", "Authenticated"]`
