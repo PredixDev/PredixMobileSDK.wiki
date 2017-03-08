@@ -2,13 +2,16 @@
 
 The Predix Mobile low-level database API follows a subset of the [CouchDB API](http://docs.couchdb.org/en/2.0.0/api/index.html)
 
+Not all CouchDB API calls are supported. Below are details of some of the more useful CouchDB API commands that are supported.
+
 The general calling pattern is:
 
 **URL:** _http://pmapi/cdb/_**{**DatabaseName**}**_/_**{**CommandPath**}**
 
 * **DatabaseName** must be the default configured database name, or the tilde "~" character, which will be substituted for the default database name.
 
-**Guidelines:**  
+**Guidelines:**
+
 Failure to follow these guidelines may produce unexpected or inconsistant results
 
 * All requests should be URL-encoded as per standard URL specs ([RFC3986](http://www.ietf.org/rfc/rfc3986.txt), [RFC2279](http://www.ietf.org/rfc/rfc2279.txt)) 
@@ -29,8 +32,6 @@ http://pmapi/cdb/~/_all_docs?startkey=%22test-document-a%22
 ```
 * Unless otherwise noted, all urls, query parameters, and request payloads are case sensitive.
  * Example: `test-document-a` does not equal `TEST-DOCUMENT-A`
-
-Not all CouchDB API calls are supported. Below are details of some of the more useful CouchDB API commands that are supported:
 
 ---
 
