@@ -1,18 +1,18 @@
 ####Description: Data Access Low level Service
 
-The Predix Mobile Low-level database API follows a subset of the [CouchDB API](http://docs.couchdb.org/en/2.0.0/api/index.html)
+The Predix Mobile low-level database API follows a subset of the [CouchDB API](http://docs.couchdb.org/en/2.0.0/api/index.html)
 
 The general calling pattern is:
 
 **URL:** _http://pmapi/cdb/_**{**DatabaseName**}**_/_**{**CommandPath**}**
 
-* **DatabaseName** must be the default configured database name, or the tilde "~" character, which will be subsituted for the default database name.
+* **DatabaseName** must be the default configured database name, or the tilde "~" character, which will be substituted for the default database name.
 
-**Notes:**  
+**Guidelines:**  
 Failure to follow these guidelines may produce unexpected or inconsistant results
 
 * All requests should be URL-encoded as per standard URL specs ([RFC3986](http://www.ietf.org/rfc/rfc3986.txt), [RFC2279](http://www.ietf.org/rfc/rfc2279.txt)) 
-  * Example: a document with an id of: `test_document-[foo]` would be encoded as: `test_document-%5Bfoo%5D` in requests where the document id is part of the URL or query parameters: 
+  * Example: a document with an ID of: `test_document-[foo]` would be encoded as: `test_document-%5Bfoo%5D` in requests where the document ID is part of the URL or query parameters: 
 ```
 http://pmapi/cdb/~/test_document-%5Bfoo%5D
 http://pmapi/cdb/~/_all_docs?key=%22test_document-%5Bfoo%5D%22
@@ -177,7 +177,6 @@ JSON Array of Objects:
      "reason":"conflict"}
 ]
 ```
----
 ---
 
 **CommandPath:** _**{**document_id**}**_
@@ -426,6 +425,6 @@ The document will not be completely deleted. Instead, it leaves a tombstone with
 {
     "_id": "test-document-b",
     "_rev": "2-c9872039bb0746798353256f3368aff3",
-     "_deleted": true
+    "_deleted": true
 }
 ```
