@@ -430,11 +430,13 @@ The document will not be completely deleted. Instead, it leaves a tombstone with
 }
 ```
 
+---
+
 **CommandPath:** _design/**{**view-name-prefix**}**/\_view/**{**view-name-suffix**}**
 
 **Supported Methods:** GET
 
-Queries the specified view, as defined in the native code with a view name **{**view-name-prefix**}**/**{**view-name-suffix**}**.
+Queries the specified view, as defined in the native container, with a view name **{**view-name-prefix**}**/**{**view-name-suffix**}**.
 
 Returned key/values will depend on the definition of the view.
 
@@ -523,6 +525,6 @@ The query parameter required would be: `keys=["fruit", "meat"]` before URL encod
             "value": "salmon"
         }
     ],
-    "total_rows": 4
+    "total_rows": 5
 }
 ```
