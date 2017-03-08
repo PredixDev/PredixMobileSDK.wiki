@@ -43,7 +43,7 @@ Returns a JSON structure of all of the documents in a given database. The inform
 
 **Optional Query Parameters:**
 
-* conflicts (boolean) – Includes conflicts information in response. Ignored if include_docs isn’t true. Default is false.
+* conflicts (boolean) – Includes conflicts information in response. Ignored if include\_docs isn’t true. Default is false.
 * descending (boolean) – Return the documents in descending by key order. Default is false.
 * endkey (string) – Stop returning records when the specified key is reached. Optional.
 * end\_key (string) – Alias for endkey param.
@@ -427,5 +427,102 @@ The document will not be completely deleted. Instead, it leaves a tombstone with
     "_id": "test-document-b",
     "_rev": "2-c9872039bb0746798353256f3368aff3",
     "_deleted": true
+}
+```
+
+**CommandPath:** _design/**{**view-name-prefix**}**/\_view/**{**view-name-suffix**}**
+
+**Supported Methods:** GET
+
+Queries the specified view, as defined in the native code with a view name **{**view-name-prefix**}**/**{**view-name-suffix**}**.
+
+Returned key/values will depend on the definition of the view.
+
+See also, native view creation:
+
+* [Creating Views](https://github.com/PredixDev/PredixMobileSDK/wiki/PredixMobilityConfiguration#appenddataviewdefinitionviewname-string-version-string-mapfunctionproperties-string--anyobject-emit-anyobject-anyobject---reducefunction-keys-anyobject-values-anyobject-re-bool---anyobject)
+* [iOS Native Code documentation: ViewDefinition](http://predixdev.github.io/PredixMobileSDK/iOS/Structs/ViewDefinition.html#/s:vV15PredixMobileSDK14ViewDefinition11mapFunctionFTGVs10DictionarySSP__FTP_GSqP___T__T_)
+* [iOS Native Code documentation: appendDataViewDefinition](http://predixdev.github.io/PredixMobileSDK/iOS/Classes/PredixMobilityConfiguration.html#/s:ZFC15PredixMobileSDK27PredixMobilityConfiguration24appendDataViewDefinitionFTSS7versionSS11mapFunctionFTGVs10DictionarySSP__FTP_GSqP___T__T__T_)
+
+**Optional Query Parameters:**
+
+* conflicts (boolean) – Includes conflicts information in response. Ignored if include\_docs isn’t true. Default is false.
+* descending (boolean) – Return the documents in descending by key order. Default is false.
+* endkey (string) – Stop returning records when the specified key is reached. Optional.
+* end\_key (string) – Alias for endkey param.
+* include\_docs (boolean) – Include the full content of the documents in the return. Default is false.
+* inclusive\_end (boolean) – Specifies whether the specified end key should be included in the result. Default is true.
+* key (string) – Return only documents that match the specified key. Optional.
+* keys (string) – Return only documents that match the specified keys. Optional.
+* limit (number) – Limit the number of the returned documents to the specified number. Optional.
+* skip (number) – Skip this number of records before starting to return the results. Default is 0.
+* startkey (string) – Return records starting with the specified key. Optional.
+* start\_key (string) – Alias for startkey param.
+
+**Response JSON:**
+* offset (number) – Offset where the document list started
+* rows (array) – Array of view row objects. By default the information returned contains only the document ID and revision.
+* total\_rows (number) – Number of documents in the database/view. Note that this is not the number of rows returned in the actual query.
+* update\_seq (number) – Current update sequence for the database (if request included _update\_seq_)
+
+**Status Codes:** 
+* 200 OK - Request completed successfully
+
+**Example:**
+
+Given a native code view called `views/myview` that emits a key field of `type` and a value field of `name`
+
+Where the database contains document data according to this table
+
+| id	 | type  |   name   |
+|--------|-------|----------|
+| item-1 | fruit | apple    |
+| item-2 | veg   | cabbage  |
+| item-3 | fruit | banana   |
+| item-4 | meat  | chicken  |
+| item-5 | veg   | cucumber |
+| item-6 | meat  | beef     |
+| item-7 | veg   | zucchini |
+| item-8 | meat  | salmon   |
+
+Then to create a query that will return all documents whose type is either `fruit` or `meat`
+
+The query parameter required would be: `keys=["fruit", "meat"]` before URL encoding
+
+* Request: `GET http://pmapi/cdb/~/_design/views/_view/myview?keys=%5B%22fruit%22%2C%20%22meat%22%5D`
+
+* Response Status: 200 OK
+* Response JSON:
+```
+{
+    "offset": 0,
+    "rows": [
+        {
+            "id": "item-1",
+            "key": "fruit",
+            "value": "apple"
+        },
+        {
+            "id": "item-3",
+            "key": "fruit",
+            "value": "banana"
+        },
+        {
+            "id": "item-4",
+            "key": "meat",
+            "value": "chicken"
+        },
+        {
+            "id": "item-6",
+            "key": "meat",
+            "value": "beef"
+        },
+        {
+            "id": "item-8",
+            "key": "meat",
+            "value": "salmon"
+        }
+    ],
+    "total_rows": 4
 }
 ```
