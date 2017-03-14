@@ -21,7 +21,7 @@ JSON Dictionary containing elements:
 ---
 **Method:** _GET_
 
-**URL:** _http://pmapi/secstorage/**key**?prompt=**override+prompt**_
+**URL:** _http://pmapi/secstorage/{key}?prompt={override%20prompt}_
 
 **Input:**   
 If *prompt* query string is provided, this prompt will override the promptToRead text used when the key/value was stored. If no promptToRead value was used, this is ignored.
