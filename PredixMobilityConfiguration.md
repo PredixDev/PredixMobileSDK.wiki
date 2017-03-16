@@ -2,15 +2,15 @@ The PredixMobilityConfiguration class contains configuration interfaces and meth
 
 ### Methods:
 
-#####loadConfiguration()   
+##### loadConfiguration()   
 called to load the SDK's initial configuration. Since this sets default logging levels, ideally this is called as early as possible in the app startup process. If it is not called by the time the PredixMobilityManager.startApp() method is called, it will be called at that time.
 
 ---
-#####appendDataViewDefinition(viewName: String, version: String, mapFunction:(properties: [String : AnyObject], emit: (AnyObject, AnyObject?)->())->(), reduceFunction: ((keys: [AnyObject], values: [AnyObject], re: Bool) -> (AnyObject))?)
+##### appendDataViewDefinition(viewName: String, version: String, mapFunction:(properties: [String : AnyObject], emit: (AnyObject, AnyObject?)->())->(), reduceFunction: ((keys: [AnyObject], values: [AnyObject], re: Bool) -> (AnyObject))?)
 
-#####appendDataViewDefinition(viewName: String, version: String, mapFunction:(properties: [String : AnyObject], emit: (AnyObject, AnyObject?)->())->())
+##### appendDataViewDefinition(viewName: String, version: String, mapFunction:(properties: [String : AnyObject], emit: (AnyObject, AnyObject?)->())->())
 
-#####appendDataViewDefinition(viewDefinition: ViewDefinition)
+##### appendDataViewDefinition(viewDefinition: ViewDefinition)
 
 Used to create data views for querying data documents within the application.
 
@@ -45,7 +45,7 @@ Then a subsequent query:
 
 would return all documents that contained a "type" field, that were not flagged for deletion, where the value of the "type" field was "test". The returned rows would contain only the id, and type field, no additional values.
 
-######*Using Map/Reduce to return draft documents when they exist*
+###### *Using Map/Reduce to return draft documents when they exist*
 Consider this scenario, you have a document to update, but the update may fail due to backend approval rules or processes. This approval may take time, and during this process you want the user that made the change to see the updated data, but other users should not. Using the [CQRS](http://martinfowler.com/bliki/CQRS.html) pattern, and Map/Reduce in a few views, is one way to acheive this:
 
 First, to update a document, using CQRS pattern, you're going to create a seperate command document. This will be the message to a backend command processor to validate and perform the update. Secondly, create a draft document, which will be a copy of the original document, and the changes being requested in the command. This draft document should have the same _id as the original document, plus a suffix to identify it as a draft, like "_DRAFT". Extrapolating this pattern further, you could make additional updates to the same document, by further appending the draft suffix, and creating additional command documents. These draft documents should be assigned a channel private to the user, so while the documents will replicate to the server, they will not be distributed to any other users.
@@ -132,7 +132,7 @@ We can see here that our original document ids are associated with the latest dr
 
 A similar technique could be used to return just the id of the deepest level draft document, or other manipulations.
 
-######*Full Text Search views:*
+###### *Full Text Search views:*
 A view can be setup to allow for full text searching in string fields. The class FullTextSearch has a static function, createKey. If the output of this function is used as the first parameter of the emit function, the resulting view will be a full text search view.
 
 Example:
@@ -165,7 +165,7 @@ The *full_text* parameter can include:
 * Multiple terms or expressions can be wrapped in parentheses for grouping.
 
 ### Properties:
-* #####automaticallyListenForApplicationStateEvents
+* ##### automaticallyListenForApplicationStateEvents
 By default the SDK will automatically listen for these application state events: 
 
    * applicationWillResignActive
@@ -176,143 +176,143 @@ By default the SDK will automatically listen for these application state events:
 
    Setting this property to false will prevent this, in which case the container app is expected to call the these methods on the SDK directly. If this property is true, but the SDK method for a state event is called by the container anyway, the SDK will stop listening to that particular event, and expect the container app to continue to call the method directly.
 
-* #####considerUIReadyWhenApplicationDidBecomeActive
+* ##### considerUIReadyWhenApplicationDidBecomeActive
 The SDK needs to know when the UI is ready to start interaction and to display elements on the screen. By default, the SDK knows the UI is ready when the SDK's applicationDidBecomeActive method is called. This behavior can be overridden by setting this property to false. In which case the SDK will wait until it receives a posted "UIReadyNotification" notification before considering the UI to be ready to start interaction.
 
-* #####defaultLoggingLevel
+* ##### defaultLoggingLevel
 sets a default logging level for logging within the system.
 
-* #####defaultDatabaseName
+* ##### defaultDatabaseName
 sets the default local database name.
 
-* #####authenticationScheme
+* ##### authenticationScheme
 sets the scheme component of the authentication grant redirect used by oAuth authentication
 
-* #####authenticationGrantIndicator  
+* ##### authenticationGrantIndicator  
 sets the hostname component of the authentication grant redirect used by oAuth authentication
 
-* #####loggingLevelConfigKey  
+* ##### loggingLevelConfigKey  
 sets the key used to load the logging level setting from iOS Settings or Info.plist
 
-* #####loggingLevelConfigLocation
+* ##### loggingLevelConfigLocation
 sets where the logging level configuration is located, iOS Settings or Info.plist
 
-* #####serverEndpointConfigKey
+* ##### serverEndpointConfigKey
 sets the key used to load the server endpoint setting from iOS Settings or Info.plist
 
-* #####serverEndpointConfigLocation
+* ##### serverEndpointConfigLocation
 sets where the server endpoint configuration is located, iOS Settings or Info.plist
 
-* #####traceLogsRequestsConfigKey
+* ##### traceLogsRequestsConfigKey
 sets the key used to load the "trace logs all requests" setting from iOS Settings or Info.plist
 
-* #####traceLogsRequestsConfigLocation
+* ##### traceLogsRequestsConfigLocation
 sets where the "trace logs all requests" setting configuration is located, iOS Setting or Info.plist
 
-* #####userSessionURLPath
+* ##### userSessionURLPath
 sets the URL path used obtain user information during online authentication
 
-* #####loginURLPath
+* ##### loginURLPath
 sets the URL path used to login during online authentication
 
-* #####logoutURLPath
+* ##### logoutURLPath
 sets the URL path used to logout online
 
-* #####dataReplicationURLPath
+* ##### dataReplicationURLPath
 sets the URL path used to replicate the local database while online
 
-* #####authorizationCheckURLPath
+* ##### authorizationCheckURLPath
 sets the URL path used validate authentication
 
-* #####authorizationCheckAuthorizedStatusCode
+* ##### authorizationCheckAuthorizedStatusCode
 sets the status code used to verify valid authentication
 
-* #####authorizationCheckValidStatusCodes
+* ##### authorizationCheckValidStatusCodes
 sets the status codes used to verify authentication valid or invalid. If an authorization check returns a status code not in this list, it's considered the authentication server cannot be reached and the local system is no online, but may still have internet access.
 
-* #####userSessionUsernameKey
+* ##### userSessionUsernameKey
 sets key used during the userSessionURLPath call to obtain the name of the user
 
-* #####userSessionAuthenticatedKey
+* ##### userSessionAuthenticatedKey
 sets key used during the userSessionURLPath call to obtain the validation state of the user
 
-* #####userSessionDatabaseNameKey
+* ##### userSessionDatabaseNameKey
 sets key used during the userSessionURLPath call to obtain the local database name
 
-* #####pmappDocumentNameKey
+* ##### pmappDocumentNameKey
 sets the key used to find the pm app document name
 
-* #####pmappDocumentNameConfigLocation
+* ##### pmappDocumentNameConfigLocation
 sets where the pmappDocumentNameKey configuration is located, iOS Settings or Info.plist
 
-* #####pmappDocumentVersionKey
+* ##### pmappDocumentVersionKey
 sets the key used to find the pm app document version
 
-* #####pmappDocumentVersionConfigLocation
+* ##### pmappDocumentVersionConfigLocation
 sets where the pmappDocumentVersionKey configuration is located, iOS Settings or Info.plist
 
-* #####pmAppDocumentWebAppNameKey
+* ##### pmAppDocumentWebAppNameKey
 sets the key used to find the initial web app name in the pm app document
 
-* #####pmAppDocumentOfflineAppNameKey
+* ##### pmAppDocumentOfflineAppNameKey
 sets the key used to find the offline login app name in the pm app document
 
-* #####pmAppDocumentDependenciesKey
+* ##### pmAppDocumentDependenciesKey
 sets the key used to find the web app dependancies list in the pm app document
 
-* #####API_HOST
+* ##### API_HOST
 sets the hostname used for internal service calls within the app
 
-* #####seriousErrorDefaultMessage
+* ##### seriousErrorDefaultMessage
 sets the default text to display when the app encounters an unresolvable error
 
-* #####seriousErrorPage
+* ##### seriousErrorPage
 sets the bundled HTML page used to present unresolvable errors to the user
 
-* #####additionalBootRestartWorkflow
+* ##### additionalBootRestartWorkflow
 sets an optional closure which, if set, will be called during the boot restart workflow.
 
-* #####additionalBootServicesToRegister
+* ##### additionalBootServicesToRegister
 An optional array of services that, if set, will be integrated into the boot service services registration/unregistration process.
 
-* #####shouldLogUnhandledErrors
+* ##### shouldLogUnhandledErrors
 sets whether or not the SDK will log unhandled errors
 
-* #####shouldInitializeDefaultsFromSettings
+* ##### shouldInitializeDefaultsFromSettings
 sets whether or not the SDK will load default iOS Settings values from the Settings bundle
 
-* #####shouldIssueWarningsForPlaceholderULRs
+* ##### shouldIssueWarningsForPlaceholderULRs
 sets whether or not the SDK will log warning messages when images from "placehold.it" are detected
 
-* #####requireDevicePasscodeSet 
+* ##### requireDevicePasscodeSet 
 sets whether or not the boot service will return an error if the device does not have a passcode set.   
 **Defaults to true**. iOS device passcodes are a critical security feature, and it's recommended for a secure system a passcode should be required.
 
-* #####localStorageURL
+* ##### localStorageURL
 The file URL where all data used by the SDK is stored.
 
-* #####userLocalStorageURL
+* ##### userLocalStorageURL
 The file URL for data specific to the logged in user
 
-* #####keychainAccessGroup
+* ##### keychainAccessGroup
 If set, all keychain access will use this Keychain access group
 
-* #####keychainKeyPrefix
+* ##### keychainKeyPrefix
 A prefix used for all Keychain items. Defaults to the application's bundle id.
 
-* #####versionInfo
+* ##### versionInfo
 String of version information for SDK and dependent libraries
 
-* #####defaultInitializationDetectionKey
+* ##### defaultInitializationDetectionKey
 sets the key used to detect changes in iOS Settings and automatically load them
 
-* #####traceLogsAllRequestsDefault
+* ##### traceLogsAllRequestsDefault
 sets whether or not the SDK will by default log all HTTP requests detected within the app when logging is in Trace mode. 
 
-* #####dataViewDefinitions
+* ##### dataViewDefinitions
 An array of view definitions, consisting of a  view name, version, and closure that maps the view. The method **appendDataViewDefinition(...)** is a helper method to append new definitions to this array.
 
-* #####displaySeriousErrorPopup
+* ##### displaySeriousErrorPopup
 A closure with the definition: (errorMessage: String, onRetry: () -> ())->()
 This closure allows the implementation of the non-web based serious error pages to be overridden.
 In iOS the default implemenation shows a UIAlertController with the error details. In the macOS version of the SDK there is no default implmentation. MacOS containers must include a web-based serious error page, or should implement this closure.
