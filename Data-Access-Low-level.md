@@ -35,6 +35,7 @@ http://pmapi/cdb/~/_all_docs?startkey=%22test-document-a%22
 
 ---
 
+##### _all_docs query
 **CommandPath:** _\_all\_docs_
 
 **Supported Methods:** GET
@@ -109,6 +110,7 @@ Returns a JSON structure of all of the documents in a given database. The inform
 
 ---
 
+##### Bulk document edits
 **CommandPath:** _\_bulk\_docs_
 
 **Supported Methods:** POST
@@ -180,6 +182,7 @@ JSON Array of Objects:
 ```
 ---
 
+##### Single document operations
 **CommandPath:** _**{**document_id**}**_
 
 **Supported Methods:** GET, PUT, POST, DELETE
@@ -431,6 +434,8 @@ The document will not be completely deleted. Instead, it leaves a tombstone with
 ```
 
 ---
+
+##### Querying Views
 
 **CommandPath:** _design/**{**view-name-prefix**}**/\_view/**{**view-name-suffix**}**
 
