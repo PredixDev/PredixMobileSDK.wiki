@@ -1,4 +1,4 @@
-####Description: Data Access Low level Service
+#### Description: Data Access Low level Service
 
 The Predix Mobile low-level database API follows a subset of the [CouchDB API](http://docs.couchdb.org/en/2.0.0/api/index.html)
 
