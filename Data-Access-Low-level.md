@@ -40,7 +40,7 @@ http://pmapi/cdb/~/_all_docs?startkey=%22test-document-a%22
 
 **Supported Methods:** GET
 
-Returns a JSON structure of all of the documents in a given database. The information is returned as a JSON structure containing meta information about the return structure, including a list of all documents and basic contents, consisting the ID, revision and key. The key is the from the document’s \_id.
+Returns a JSON structure of all of the documents in a given database. The information is returned as a JSON structure containing meta information about the return structure, including a list of all documents and basic contents, consisting the ID, revision and key. The key is in this case the document’s \_id.
 
 **Optional Query Parameters:**
 
