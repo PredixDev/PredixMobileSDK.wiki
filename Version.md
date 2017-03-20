@@ -1,4 +1,4 @@
-####Description: Returns version and device information
+## Description: Returns version and device information
 
 **Method:** _GET_
 
@@ -6,7 +6,9 @@
 
 **Output:** Status code 200, data in JSON dictionary form with the following keys:
 
-#####Keys:
+Note:  The [] lists which SDKs support the feild
+
+##### Keys:
 * **predix_mobile_sdk_version** : Version number of the Predix Mobile SDK - **[iOS, Android, JavaSDK]**
 * **predix_mobile_sdk_build_version** : Build version number of the Predix Mobile SDK - **[iOS, Android, JavaSDK]**
 * **application_version** : Version number of the current container app - **[iOS]**
@@ -27,7 +29,7 @@ These keys provide for compatibility. May be deprecated in the future.
 * **SyncGateway** : Matches **server_hostname**
 
 
-#####Platform Differences:
+##### Platform Differences:
 
 Due to differences in platforms, not all keys are supported, or even make sense on all platforms Predix Mobile supports.
 
@@ -58,7 +60,7 @@ Platforms built with Java SDK will not include these keys by default:
 * application_build_version
 * device_model
 
-#####Example response:
+##### Example response:
 
     {
         "locale":"en_US",
