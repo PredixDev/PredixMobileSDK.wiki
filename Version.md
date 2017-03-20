@@ -6,7 +6,7 @@
 
 **Output:** Status code 200, data in JSON dictionary form with the following keys:
 
-Note:  The [] lists which SDKs support the feild
+Note:  The [] lists which SDKs support the fields
 
 ##### Keys:
 * **predix_mobile_sdk_version** : Version number of the Predix Mobile SDK - **[iOS, Android, JavaSDK]**
