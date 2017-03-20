@@ -20,7 +20,7 @@ Note:  The [] lists which SDKs support the fields
 * **device_model** : Hardware description or device type - **[iOS, Android]**
 * **device_OS** : Operating system name - **[iOS, Android, JavaSDK, Electron]**
 * **device_OS_version** : Operating system version number - **[iOS, Android, JavaSDK, Electron]**
-* **database_version** : Couchbase Lite version number - **[iOS, Android, JavaSDK, Electron]**
+* **database_version** : Database version number - **[iOS, Android, JavaSDK, Electron]**
 * **locale** : Current running locale - **[iOS, Android, JavaSDK, Electron]**
 
 These keys provide for compatibility. May be deprecated in the future.
