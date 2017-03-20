@@ -14,14 +14,14 @@ Note:  The [] lists which SDKs support the fields
 * **application_version** : Version number of the current container app - **[iOS]**
 * **application_build_version** : Build version number of the current container app - **[iOS]**
 * **application_bundle_id** : Bundle Id of the iOS container app - **[iOS]**
-* **electron_version** : Version number of Electron the client is using - **[Electron*]**
-* **java_version** : Version number of Java the Electron client is using - **[JavaSDK, Electron*]**
-* **server_hostname** : Configured server hostname - **[iOS, Android, JavaSDK, Electron*]**
+* **electron_version** : Version number of Electron the client is using - **[Electron]**
+* **java_version** : Version number of Java the Electron client is using - **[JavaSDK, Electron]**
+* **server_hostname** : Configured server hostname - **[iOS, Android, JavaSDK, Electron]**
 * **device_model** : Hardware description or device type - **[iOS, Android]**
-* **device_OS** : Operating system name - **[iOS, Android, JavaSDK, Electron*]**
-* **device_OS_version** : Operating system version number - **[iOS, Android, JavaSDK, Electron*]**
-* **database_version** : Couchbase Lite version number - **[iOS, Android, JavaSDK, Electron*]**
-* **locale** : Current running locale - **[iOS, Android, JavaSDK, Electron*]**
+* **device_OS** : Operating system name - **[iOS, Android, JavaSDK, Electron]**
+* **device_OS_version** : Operating system version number - **[iOS, Android, JavaSDK, Electron]**
+* **database_version** : Couchbase Lite version number - **[iOS, Android, JavaSDK, Electron]**
+* **locale** : Current running locale - **[iOS, Android, JavaSDK, Electron]**
 
 These keys provide for compatibility. May be deprecated in the future.
 * **PredixMobileVersion** : Matches **predix_mobile_sdk_build_version**
