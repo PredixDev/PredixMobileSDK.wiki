@@ -31,7 +31,7 @@ These keys provide for compatibility. May be deprecated in the future.
 
 ##### Platform Differences:
 
-Due to differences in platforms, not all keys are supported, or even make sense on all platforms Predix Mobile supports.
+Due to differences in platforms, not all keys are supported.
 
 The Electron client will not include these keys:
 * predix_mobile_sdk_version
