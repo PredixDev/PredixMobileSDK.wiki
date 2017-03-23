@@ -1,12 +1,12 @@
-####Description: Data Access High level
+#### Description: Data Access High level
 Couchbase management and other high-level capabilities
 
 For all calls described below **databaseName** must be the expected database name as configured for the application, or the tilde "~" character, which can be used to represent the configured database name in all DB service calls. If **databasename** is not yet created locally the database will be created at the time the call is made.
 
-#####Replication Configuration
+##### Replication Configuration
 **Method:** _POST_
 
-**URL:** _http://pmapi/db/_**databaseName**_/replication_
+**URL:** _http://pmapi/db/{databaseName}/replication_
 
 **Optional Query:** _wait_ or _wait=true_
 Declaring _wait_ will cause the DBService to not be complete until initial replication has occurred.
@@ -24,7 +24,7 @@ Replication will be automatically started, and will continue as long as the devi
 ---
 **Method:** _PUT_
 
-**URL:** _http://pmapi/db/_**databaseName**_/replication/pull
+**URL:** _http://pmapi/db/{databaseName}/replication/pull
 
 **Input:** JSON dictionary specifying the service-side channels to add or remove from replication restrictions:
 
@@ -58,7 +58,7 @@ Adding channels *restricts* the documents that are sent from the server to the c
 ---
 **Method:** _PUT_
 
-**URL:** _http://pmapi/db/_**databaseName**_/replication/push
+**URL:** _http://pmapi/db/{databaseName}/replication/push
 
 Sets the active filter and parameters. Only one filter can be active at a time.
 
@@ -84,7 +84,7 @@ Filters are used to restrict what data is sent from the client to the server, a 
 ---
 **Method:** _GET_
 
-**URL:** _http://pmapi/db/_**databaseName**_/replication_
+**URL:** _http://pmapi/db/{databaseName}/replication_
 
 **Output:** Standard HTTP status codes. 404 if Replication has not been configured yet. JSON dictionary containing information about replication status. Dictionary will contain two top-level elements: **push** and **pull** for the two replication directions. Each top-level element will contain a dictionary containing **status**, **changesCount**, and **completedChangesCount**.
 
@@ -172,24 +172,24 @@ A normal replication status when push filters, and pull channels have been confi
 
 
 ---
-#####Document retrieval
+##### Document retrieval
 **Method:** _GET_
 
-**URL:** _http://pmapi/db/_**databaseName**_/document/_**documentId**
+**URL:** _http://pmapi/db/{databaseName}/document/{documentId}_
 
 **Output:** Standard HTTP status codes and JSON of properties from document with id of **documentId**.
 
 ---
-#####Document retrieval by type
+#####  Document retrieval by type
 **Method:** _GET_
 
-**URL:** _http://pmapi/db/_**databaseName**_/type/_**type**
+**URL:** _http://pmapi/db/{databaseName}/type/{type}_
 
 **Output:** Standard HTTP status codes and JSON array of properties from documents with type of **type**.
 
 
 ---
-#####Shutting down Couchbase
+#####  Shutting down Couchbase
 **Method:** _POST_
 
 **URL:** _http://pmapi/db/close_
@@ -199,10 +199,10 @@ A normal replication status when push filters, and pull channels have been confi
 Closes the local Couchbase manager and cleans up all associated objects. Any replication is stopped and replication objects are cleaned up.
 
 ---
-#####Document attachment retrieval
+#####  Document attachment retrieval
 **Method:** _GET_
 
-**URL:** _http://pmapi/db/_**databaseName**_/attachments/_**documentId**
+**URL:** _http://pmapi/db/{databaseName}/attachments/{documentId}_
 
 **Output:** Standard HTTP status codes and JSON indicating success and path of attachment file:
 
@@ -213,10 +213,10 @@ Closes the local Couchbase manager and cleans up all associated objects. Any rep
 
 
 ---
-#####Adding attachments
+##### Adding attachments
 **Method:** _POST_
 
-**URL:** _http://pmapi/db/_**databaseName**_/attachments/_**documentId**
+**URL:** _http://pmapi/db/{databaseName}/attachments/{documentId**
 
 **Input:** HTTP Body contains dictionary with following key/values:
 
@@ -226,9 +226,9 @@ Closes the local Couchbase manager and cleans up all associated objects. Any rep
 * **name:** Optional name to use for attachment. Defaults to filename in URL if not provided
 * **url:** URL of attachment.  (Note: On iOS, can be a local or remote URL, e.g. file://, http://, etc.).
 
-_**OR**_
+{OR}
 
-**URL:** _http://pmapi/db/_**databaseName**_/attachments/_**documentId**?contenttype=_type_&name=_name.ext_
+**URL:** _http://pmapi/db/{databaseName}/attachments/{documentId}?contenttype=\_type\_&name=\_name.ext_
 
 **Input:** HTTP Body contains raw binary data of attachment
 
