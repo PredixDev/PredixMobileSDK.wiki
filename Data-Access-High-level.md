@@ -6,7 +6,7 @@ For all calls described below **databaseName** must be the expected database nam
 ##### Replication Configuration
 **Method:** _POST_
 
-**URL:** _http://pmapi/db/{databaseName}/replication_
+**URL:** `http://pmapi/db/{databaseName}/replication`
 
 **Optional Query:** _wait_ or _wait=true_
 Declaring _wait_ will cause the DBService to not be complete until initial replication has occurred.
@@ -24,7 +24,7 @@ Replication will be automatically started, and will continue as long as the devi
 ---
 **Method:** _PUT_
 
-**URL:** _http://pmapi/db/{databaseName}/replication/pull_
+**URL:** `http://pmapi/db/{databaseName}/replication/pull`
 
 **Input:** JSON dictionary specifying the service-side channels to add or remove from replication restrictions:
 
@@ -58,7 +58,7 @@ Adding channels *restricts* the documents that are sent from the server to the c
 ---
 **Method:** _PUT_
 
-**URL:** _http://pmapi/db/{databaseName}/replication/push_
+**URL:** `http://pmapi/db/{databaseName}/replication/push`
 
 Sets the active filter and parameters. Only one filter can be active at a time.
 
@@ -84,7 +84,7 @@ Filters are used to restrict what data is sent from the client to the server, a 
 ---
 **Method:** _GET_
 
-**URL:** _http://pmapi/db/{databaseName}/replication_
+**URL:** `http://pmapi/db/{databaseName}/replication`
 
 **Output:** Standard HTTP status codes. 404 if Replication has not been configured yet. JSON dictionary containing information about replication status. Dictionary will contain two top-level elements: **push** and **pull** for the two replication directions. Each top-level element will contain a dictionary containing **status**, **changesCount**, and **completedChangesCount**.
 
@@ -175,7 +175,7 @@ A normal replication status when push filters, and pull channels have been confi
 ##### Document retrieval
 **Method:** _GET_
 
-**URL:** _http://pmapi/db/{databaseName}/document/{documentId}_
+**URL:** `http://pmapi/db/{databaseName}/document/{documentId}`
 
 **Output:** Standard HTTP status codes and JSON of properties from document with id of **documentId**.
 
@@ -183,7 +183,7 @@ A normal replication status when push filters, and pull channels have been confi
 #####  Document retrieval by type
 **Method:** _GET_
 
-**URL:** _http://pmapi/db/{databaseName}/type/{type}_
+**URL:** `http://pmapi/db/{databaseName}/type/{type}`
 
 **Output:** Standard HTTP status codes and JSON array of properties from documents with type of **type**.
 
@@ -192,7 +192,7 @@ A normal replication status when push filters, and pull channels have been confi
 #####  Shutting down Couchbase
 **Method:** _POST_
 
-**URL:** _http://pmapi/db/close_
+**URL:** `http://pmapi/db/close`
 
 **Output:** Standard HTTP status codes.
 
@@ -202,7 +202,7 @@ Closes the local Couchbase manager and cleans up all associated objects. Any rep
 #####  Document attachment retrieval
 **Method:** _GET_
 
-**URL:** _http://pmapi/db/{databaseName}/attachments/{documentId}_
+**URL:** `http://pmapi/db/{databaseName}/attachments/{documentId}`
 
 **Output:** Standard HTTP status codes and JSON indicating success and path of attachment file:
 
@@ -216,7 +216,7 @@ Closes the local Couchbase manager and cleans up all associated objects. Any rep
 ##### Adding attachments
 **Method:** _POST_
 
-**URL:** _http://pmapi/db/{databaseName}/attachments/{documentId}_
+**URL:** `http://pmapi/db/{databaseName}/attachments/{documentId}`
 
 **Input:** HTTP Body contains dictionary with following key/values:
 
@@ -228,7 +228,7 @@ Closes the local Couchbase manager and cleans up all associated objects. Any rep
 
 {OR}
 
-**URL:** _http://pmapi/db/{databaseName}/attachments/{documentId}?contenttype=_type_&name=_name.ext_
+**URL:** `http://pmapi/db/{databaseName}/attachments/{documentId}?contenttype={type}&name={name.ext}`
 
 **Input:** HTTP Body contains raw binary data of attachment
 
