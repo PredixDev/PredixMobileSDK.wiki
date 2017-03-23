@@ -4,7 +4,7 @@ Manages user authentication and login.
 <a name="post_pmapi_auth" />
 **Method:** _POST_
 
-**URL:** _http://pmapi/auth_
+**URL:** `http://pmapi/auth`
 
 Starts the authentication process, displaying either the online or offline authentication page.
 
@@ -32,7 +32,7 @@ Where:
 ---
 **Method:** _POST_
 
-**URL:** _http://pmapi/auth/setup_
+**URL:** `http://pmapi/auth/setup`
 
 Starts the offline authentication setup process, displaying the offline authentication setup page.
 
@@ -52,7 +52,7 @@ Where:
 ---
 **Method:** _POST_
 
-**URL:** _http://pmapi/auth/update_
+**URL:** `http://pmapi/auth/update`
 
 Starts the offline authentication management process, displaying the offline management setup page where a user should be able to change their password.
 
@@ -74,14 +74,14 @@ It is expected this web page will in turn call the _http://pmapi/auth/\<token>/u
 ---
 **Method:** _PUT_
 
-**URL:** _http://pmapi/auth/\<token>/authenticate_
+**URL:** `http://pmapi/auth/\<token>/authenticate`
 
 Authenticates a user's offline password.
 
 **Input:** Query string elements:
 * p = _password_
 
-Where _token_ is the token passed to the authentication page when started. See _http://pmapi/auth_ above.
+Where _token_ is the token passed to the authentication page when started. See `http://pmapi/auth` above.
 _password_ is the user's password to authenticate.
 
 **Output:**  
@@ -94,7 +94,7 @@ Status Codes:
 ---
 **Method:** _PUT_
 
-**URL:** _http://pmapi/auth/\<token>/setup_
+**URL:** `http://pmapi/auth/{token}/setup`
 
 **Input:** Query string elements:
 * p = _password_
@@ -111,7 +111,7 @@ Status Codes:
 --- 
 **Method:** _PUT_
 
-**URL:** _http://pmapi/auth/\<token>/update_
+**URL:** `http://pmapi/auth/{token}/update`
 
 **Input:** Query string elements:
 * o = _old password_
@@ -131,7 +131,7 @@ Status Codes:
 
 **Method:** _DELETE_
 
-**URL:** _http://pmapi/auth_
+**URL:** `http://pmapi/auth`
 
 Cancels a current in-process login or setup, resetting the authentication service to allow a new POST request.
 
@@ -144,7 +144,7 @@ Status Codes:
 
 **Method:** _GET_
 
-**URL:** _http://pmapi/auth_
+**URL:** `http://pmapi/auth`
 
 Returns the status of the login process via HTTP Status codes:
 
