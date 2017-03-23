@@ -1,4 +1,4 @@
-####Description: Authentication Service
+#### Description: Authentication Service
 Manages user authentication and login.
 
 <a name="post_pmapi_auth" />
