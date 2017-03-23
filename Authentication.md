@@ -69,12 +69,12 @@ Where:
 * _token_ is a token that must be used to call the authentication service to complete the setup process
 * _username_ is the username of the offline user.
 
-It is expected this web page will in turn call the _http://pmapi/auth/\<token>/update_ to complete the process of updating the users password.
+It is expected this web page will in turn call the `http://pmapi/auth/{token}/update` to complete the process of updating the users password.
 
 ---
 **Method:** _PUT_
 
-**URL:** `http://pmapi/auth/\<token>/authenticate`
+**URL:** `http://pmapi/auth/{token}/authenticate`
 
 Authenticates a user's offline password.
 
@@ -99,12 +99,12 @@ Status Codes:
 **Input:** Query string elements:
 * p = _password_
 
-Where _token_ is the token passed to the authentication page when started. See _http://pmapi/auth/setup_ above.
+Where _token_ is the token passed to the authentication page when started. See `http://pmapi/auth/setup` above.
 _password_ is the user's password to configure.
 
 **Output:**  
 Status Codes:  
-* 200 -- The password was saved. The authentication setup page will now be closed, and the _http://pmapi/auth/setup_ request will complete.  
+* 200 -- The password was saved. The authentication setup page will now be closed, and the `http://pmapi/auth/setup` request will complete.  
 * 400 -- Bad Request: Authentication setup is not already in progress, or query string elements are not as expected, or user is no longer authenticated online.  
 * 404 -- Not Found: Token is invalid, or the system is not expecting the setup request at this time.  
 
@@ -117,12 +117,12 @@ Status Codes:
 * o = _old password_
 * p = _new password_
 
-Where _token_ is the token passed to the authentication page when started. See _http://pmapi/auth/update_ above.
+Where _token_ is the token passed to the authentication page when started. See `http://pmapi/auth/update` above.
 _old password_ is the users original password.  _new password_ is the new offline password to store for the user.
 
 **Output:**  
 Status Codes:  
-* 200 -- The password was saved. The authentication setup page will now be closed, and the _http://pmapi/auth/setup_ request will complete.  
+* 200 -- The password was saved. The authentication setup page will now be closed, and the `http://pmapi/auth/setup` request will complete.  
 * 400 -- Bad Request: Authentication setup is not already in progress, or query string elements are not as expected, or user is no longer authenticated online.  
 * 403 -- Forbidden: The old password does not match
 * 404 -- Not Found: Token is invalid, or the s ystem is not expecting the setup request at this time.  
