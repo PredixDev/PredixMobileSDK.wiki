@@ -24,7 +24,7 @@ Replication will be automatically started, and will continue as long as the devi
 ---
 **Method:** _PUT_
 
-**URL:** _http://pmapi/db/{databaseName}/replication/pull
+**URL:** _http://pmapi/db/{databaseName}/replication/pull_
 
 **Input:** JSON dictionary specifying the service-side channels to add or remove from replication restrictions:
 
@@ -58,7 +58,7 @@ Adding channels *restricts* the documents that are sent from the server to the c
 ---
 **Method:** _PUT_
 
-**URL:** _http://pmapi/db/{databaseName}/replication/push
+**URL:** _http://pmapi/db/{databaseName}/replication/push_
 
 Sets the active filter and parameters. Only one filter can be active at a time.
 
@@ -216,7 +216,7 @@ Closes the local Couchbase manager and cleans up all associated objects. Any rep
 ##### Adding attachments
 **Method:** _POST_
 
-**URL:** _http://pmapi/db/{databaseName}/attachments/{documentId**
+**URL:** _http://pmapi/db/{databaseName}/attachments/{documentId}_
 
 **Input:** HTTP Body contains dictionary with following key/values:
 
@@ -228,7 +228,7 @@ Closes the local Couchbase manager and cleans up all associated objects. Any rep
 
 {OR}
 
-**URL:** _http://pmapi/db/{databaseName}/attachments/{documentId}?contenttype=\_type\_&name=\_name.ext_
+**URL:** _http://pmapi/db/{databaseName}/attachments/{documentId}?contenttype=_type_&name=_name.ext_
 
 **Input:** HTTP Body contains raw binary data of attachment
 
