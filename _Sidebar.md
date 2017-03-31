@@ -30,7 +30,5 @@
 **iOS Examples**
 * [[Download Status Example]]
 
-**Advanced logging**
-* **iOS**
-* [[Enabling Sync Logging]]
+[//]: ([[Enabling Sync Logging]])
 
