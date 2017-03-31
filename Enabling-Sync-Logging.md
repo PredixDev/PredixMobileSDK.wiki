@@ -8,4 +8,6 @@
 
 ![Example](https://github.com/couchbase/couchbase-lite-ios/wiki/logging.png)
 
+**NOTE:**  You don't need the flags shown in the image, just Log and LogSyncVerbose
+
 4. Press close and run the simulator
