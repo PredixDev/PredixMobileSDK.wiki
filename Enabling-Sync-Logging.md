@@ -11,4 +11,4 @@
 
 **NOTE:**  You don't need the flags shown in the image, just Log and LogSyncVerbose
 
-4. Press close and run the simulator
+5. Press close and run the simulator
