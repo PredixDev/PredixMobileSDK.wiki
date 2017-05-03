@@ -1,4 +1,4 @@
-####Description: User Settings Service
+#### Description: User Settings Service
 
 This service is available on the iOS, MacOS, and Electron for Windows platforms.
 
@@ -6,21 +6,21 @@ Allows storage and retrieval of device-specific setting information; essentially
 
 **Method:** _GET_
 
-**URL:** _http://pmapi/usersettings/_**settingkey**
+**URL:** http://pmapi/usersettings/{settingkey}
 
 **Output:** Standard HTTP status codes, 404 if **settingkey** is not found. Response data will be string of value returned from **settingkey**
 
 ---
 **Method:** _GET_
 
-**URL:** _http://pmapi/usersettings_
+**URL:** http://pmapi/usersettings
 
 **Output:** Standard HTTP status codes, 404 if no settings are found. Response data will be JSON dictionary of key/value string pairs for all user settings for the App.
 
 ---
 **Method:** _POST_ or _PUT_
 
-**URL:** _http://pmapi/usersettings/**settingkey**_
+**URL:** http://pmapi/usersettings/{settingkey}
 
 **Input:** String of value to store in key _**settingkey**_ using UTF8 string encoding.
 
@@ -33,7 +33,7 @@ Updates or adds string value for **settingkey**. _POST_ and _PUT_ methods are fo
 ---
 **Method:** _POST_ or _PUT_
 
-**URL:** _http://pmapi/usersettings_
+**URL:** http://pmapi/usersettings
 
 **Input:** JSON dictionary of string key/value pairs to store
 
@@ -44,13 +44,13 @@ Adds or updates all keys for given values in input dictionary. Again, _POST_ and
 ---
 **Method:** _DELETE_
 
-**URL:** _http://pmapi/usersettings/_**settingkey**
+**URL:** http://pmapi/usersettings/{settingkey}
 
 **Output:** Standard HTTP status codes, 404 if **settingkey** is not found. If found the key and value for **settingkey** will be deleted from the settings dictionary.
 
 ---
 **Method:** _DELETE_
 
-**URL:** _http://pmapi/usersettings/_
+**URL:** http://pmapi/usersettings/
 
 **Output:** Standard HTTP status codes. If settings are found they will be deleted from the settings dictionary.
