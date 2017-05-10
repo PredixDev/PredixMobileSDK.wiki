@@ -1,6 +1,6 @@
 #### Description: User Settings Service
 
-This service is available on the iOS, MacOS, and Electron for Windows platforms.
+This service is available on the iOS, MacOS and JavaSDK for Windows platforms.
 
 Allows storage and retrieval of device-specific setting information; essentially wraps NSUserDefaults.
 
