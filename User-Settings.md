@@ -1,8 +1,8 @@
 #### Description: User Settings Service
 
-This service is available on the iOS, MacOS and JavaSDK for Windows platforms.
+This service is available on the iOS, MacOS, Android and JavaSDK for Windows platforms.
 
-Allows storage and retrieval of device-specific setting information; essentially wraps NSUserDefaults.
+Allows storage and retrieval of device-specific setting information; essentially wraps NSUserDefaults (iOS/Mac), preference_defaults.properties (Android) and config.properties (JavaSDK). 
 
 **Method:** _GET_
 
