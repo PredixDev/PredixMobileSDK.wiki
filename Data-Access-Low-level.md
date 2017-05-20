@@ -6,7 +6,7 @@ Not all CouchDB API calls are supported. Below are details of some of the more u
 
 The general calling pattern is:
 
-**URL:** _http://pmapi/cdb/_**{**DatabaseName**}**_/_**{**CommandPath**}**
+**URL:** http://pmapi/cdb/{DatabaseName}/{CommandPath}
 
 * **DatabaseName** must be the default configured database name, or the tilde "~" character, which will be substituted for the default database name.
 
