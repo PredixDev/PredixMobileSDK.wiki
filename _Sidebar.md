@@ -30,5 +30,8 @@
 **iOS Examples**
 * [[Download Status Example]]
 
+**General**
+* [[Authenticating with Multi-IDP UAA]]
+
 [//]: ([[Enabling Sync Logging]])
 
