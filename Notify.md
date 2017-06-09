@@ -1,12 +1,12 @@
-##Description: Notify Service
+## Description: Notify Service
 
 Allows subscription and unsubscription from System Event Notifications and Local Notifications. (Local Notifications are not supported for Electron.)
 
-##System Event Notifications
+## System Event Notifications
 
-###Method: _POST_
+### Method: _POST_
 
-**URL:** _http://pmapi/notify/events/_**notificationName**
+**URL:** _http://pmapi/notify/events/{notificationName}_
 
 **Input:** JSON Dictionary containing key "script", whose value is a JavaScript function to call when the notification of **notificationName** occurs.
 
@@ -55,7 +55,7 @@ Result call -> myFunction({“documentID”:”myCouchbaseDocId”, “fromRepli
 
 ```
 ---
-###Method: _DELETE_
+### Method: _DELETE_
 
 **URL:** _http://pmapi/notify/events_
 
@@ -66,14 +66,14 @@ Unsubscribes from all currently subscribed notifications.
 ---
 **Method:** _DELETE_
 
-**URL:** _http://pmapi/notify/events/_**notificationName**
+**URL:** _http://pmapi/notify/events/{notificationName}_
 
 **Output:** Standard HTTP status codes.
 
 Unsubscribes from **notificationName** notification.
 
 ---
-###Method: _GET_
+### Method: _GET_
 
 **URL:** _http://pmapi/notify/events_
 
@@ -83,15 +83,15 @@ Unsubscribes from **notificationName** notification.
 
 **Method:** _GET_
 
-**URL:** _http://pmapi/notify/events/_**notificationName**
+**URL:** _http://pmapi/notify/events/{notificationName}_
 
 **Output:** HTTP status code 200 if the **notificationName** notification is subscribed, otherwise status code 404. Returns no data.
 
 ---
 
-##Local Notifications
+## Local Notifications
 
-###Method: _POST_
+### Method: _POST_
 
 **URL:** _http://pmapi/notify/attime_
 
@@ -129,7 +129,7 @@ An additional element **notificationId** will be added to the payload dictionary
     No result call will be made, but if the application is backgrounded the notification "Reminder!" will appear.
 
 ---
-###Method: _GET_
+### Method: _GET_
 
 **URL:** _http://pmapi/notify/attime_
 
@@ -141,7 +141,7 @@ An additional element **notificationId** will be added to the payload dictionary
     Response: [{"script" : "myFunction", "date" : "2015-10-18T11:00:00-07:00", "prompt" : "Time is up", "additional" : "value", "notificationId" : "abc123"}, {"script" : "myFunction", "date" : "2015-10-18T11:30:00-07:00", "prompt" : "Another reminder", "notificationId" : "def456"}]
 
 ---
-###Method: _DELETE_
+### Method: _DELETE_
 
 **URL:** _http://pmapi/notify/attime_
 
@@ -152,7 +152,7 @@ Deletes all local notifications for this app
 ---
 **Method:** _DELETE_
 
-**URL:** _http://pmapi/notify/attime/_**notificationId**
+**URL:** _http://pmapi/notify/attime/{notificationId}_
 
 **Output:** Standard HTTP status codes.
 
