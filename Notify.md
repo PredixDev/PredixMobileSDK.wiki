@@ -49,9 +49,9 @@ _Note in the above case, parameters were supplied, but not the {} token, so the 
 Example Case 5: Subscribing to notifications of Document changes
 Use this api request to subscribe to call a javascript function whenever a document specified by docid is changed. 
 
-Request-> http://pmapi/notify/events/DocumentChangedNotification/myCouchbaseDocId
+Request-> http://pmapi/notify/events/DocumentChangedNotification/myDocId
   POST data: { "script" : "myFunction({}, {notificationName});" }
-Result call -> myFunction({“documentID”:”myCouchbaseDocId”, “fromReplication”:false, “revisionID”:”2-398df29a31473c”, “isCurrentRevision”:true, ”inConflict”:false, “value”:”bar”}, “DocumentChangedNotification/myCouchbaseDocId")
+Result call -> myFunction({“documentID”:”myDocId”, “fromReplication”:false, “revisionID”:”2-398df29a31473c”, “isCurrentRevision”:true, ”inConflict”:false, “value”:”bar”}, “DocumentChangedNotification/myDocId")
 
 ```
 ---
