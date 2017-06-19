@@ -1,5 +1,7 @@
 #### Description: Data Access Low level Service
 
+Where possible, the [Data Access High level Service](./Data-Access-High-level) should be used.
+
 The Predix Mobile low-level database API follows a subset of the [CouchDB API](http://docs.couchdb.org/en/2.0.0/api/index.html)
 
 Not all CouchDB API calls are supported. Below are details of some of the more useful CouchDB API commands that are supported.
@@ -437,6 +439,8 @@ The document will not be completely deleted. Instead, it leaves a tombstone with
 
 ##### Querying Views
 
+**See Also:** the [Query](./Data-Access-High-level#querying-views) functionality of the high-level database service.
+
 **CommandPath:** _design/**{**view-name-prefix**}**/\_view/**{**view-name-suffix**}**
 
 **Supported Methods:** GET
@@ -496,40 +500,43 @@ Then to create a query that will return all documents whose type is either `frui
 
 The query parameter required would be: `keys=["fruit", "meat"]` before URL encoding
 
-* Request: `GET http://pmapi/cdb/~/_design/views/_view/myview?keys=%5B%22fruit%22%2C%20%22meat%22%5D`
+* Request: 
+
+	`GET http://pmapi/cdb/~/_design/views/_view/myview?keys=%5B%22fruit%22%2C%20%22meat%22%5D`
 
 * Response Status: 200 OK
 * Response JSON:
-```
-{
-    "offset": 0,
-    "rows": [
-        {
-            "id": "item-1",
-            "key": "fruit",
-            "value": "apple"
-        },
-        {
-            "id": "item-3",
-            "key": "fruit",
-            "value": "banana"
-        },
-        {
-            "id": "item-4",
-            "key": "meat",
-            "value": "chicken"
-        },
-        {
-            "id": "item-6",
-            "key": "meat",
-            "value": "beef"
-        },
-        {
-            "id": "item-8",
-            "key": "meat",
-            "value": "salmon"
-        }
-    ],
-    "total_rows": 5
-}
-```
+	
+	```
+	{
+	    "offset": 0,
+	    "rows": [
+	        {
+	            "id": "item-1",
+	            "key": "fruit",
+	            "value": "apple"
+	        },
+	        {
+	            "id": "item-3",
+	            "key": "fruit",
+	            "value": "banana"
+	        },
+	        {
+	            "id": "item-4",
+	            "key": "meat",
+	            "value": "chicken"
+	        },
+	        {
+	            "id": "item-6",
+	            "key": "meat",
+	            "value": "beef"
+	        },
+	        {
+	            "id": "item-8",
+	            "key": "meat",
+	            "value": "salmon"
+	        }
+	    ],
+	    "total_rows": 5
+	}
+	```
