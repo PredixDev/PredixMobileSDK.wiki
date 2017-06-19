@@ -190,6 +190,9 @@ A normal replication status when push filters, and pull channels have been confi
 
 ---
 #####  Querying Views
+
+**_PRE-RELEASE INFORMATION: Querying views is targeted for Apple SDK release v3.5, Java and Android to follow sometime after._**
+
 **Method:** _POST_
 
 **URL:** `http://pmapi/db/{databaseName}/query/{view}`
