@@ -1,4 +1,4 @@
-####Description: Secure Storage Service
+#### Description: Secure Storage Service
 Allows storage and retrieval of data that is persistent in an encrypted state, and optionally requires authentication to retrieve.
 
 ##### Save Data to storage
@@ -29,3 +29,15 @@ If *prompt* query string is provided, this prompt will override the promptToRead
 **Output:**   
 200 - retrieval successful. Body of response will be JSON dictionary containing a single element with a key of "value" whose value is the stored data.    
 404 - Either *key* was not found in the secure storage, or the authentication failed.    
+
+---
+_Coming in the next release_
+
+**Method:** _DELETE_
+
+**URL:** _http://pmapi/secstorage_
+
+**Notes:** User must be Authenticated online. All keys in the chain for the application will be deleted, and the running hybrid webapp will be restarted.
+
+**Output:**
+If user is not authenticated online, status code 403, Forbidden. If the user is authenticated, status code 200, and the webapp will restart requiring the user to re-authenticate.
