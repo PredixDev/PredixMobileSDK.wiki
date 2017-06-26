@@ -4,6 +4,7 @@
 **Services**
 * [[Authentication]]
 * [[Boot]]
+* [[Command]]
 * [[Connectivity]]
 * [[Data Access High-level]]
 * [[Data Access Low-level]]
