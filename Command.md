@@ -16,26 +16,31 @@ When returned, the command dictionary will also contain:
 **Example Response:**
 
 ```
-	{ 
-		"command" :
-			{
-				"body": {"someKey": "someValue"},
-				"targetedDocuments": ["document1", "document2"] 
-				"commandId": "command1234"
-				"type": "command"
-			},
-		"targetDocumentData" : 
-			[
-				{
-					"_id": "document1"
-					"document1Keys": "document1Values"
-				},
-				{
-					"_id": "document2"
-					"document2Keys": "document2Values"
-				}
-			]
-	}
+{
+  "command": {
+    "body": {
+      "someKey": "someValue"
+    },
+    "targetedDocuments": [
+      "document1",
+      "document2"
+    ],
+    "commandId": "command1234",
+    "type": "command"
+  },
+  "targetDocumentData": [
+    {
+      "_id": "document1",
+      "document1Keys": "document1Values",
+      
+    },
+    {
+      "_id": "document2",
+      "document2Keys": "document2Values",
+      
+    }
+  ]
+}
 	
 ```
 
@@ -68,10 +73,15 @@ Standard HTTP status codes, including:
 `POST http://pmapi/command`
 
 ```
-	{
-		"body": {"someKey": "someValue"},
-		"targetedDocuments": ["document1", "document2"] 
-	}
+{
+  "body": {
+    "someKey": "someValue"
+  },
+  "targetedDocuments": [
+    "document1",
+    "document2"
+  ]
+}
 	
 ```
 
@@ -81,7 +91,7 @@ Standard HTTP status codes, including:
 
 **URL:** `http://pmapi/command/{commandId}`
 
-**Input:** Same as [POST](#Creating-a-Command), JSON dictionary consisting of:
+**Input:** Same as [POST](#creating-a-command), JSON dictionary consisting of:
 
 `body` : Dictionary of name/value pairs encompasing the command for the Command Processor.
 `targetDocuments` : Optional array of document Ids associated with this Command.
@@ -104,10 +114,15 @@ Standard HTTP status codes, including:
 `POST http://pmapi/command`
 
 ```
-	{
-		"body": {"someKey": "someValue"},
-		"targetedDocuments": ["document1", "document2"] 
-	}
+{
+  "body": {
+    "someKey": "someValue"
+  },
+  "targetedDocuments": [
+    "document1",
+    "document2"
+  ]
+}
 	
 ```
 
@@ -143,21 +158,34 @@ A JSON array of the all Commands on the local system. Only the Commands themselv
 **Example Response:**
 
 ```
-	[{
-		"body": {"someCommand1Key": "someCommand1Value"},
-		"targetedDocuments": ["document1", "document2"] 
-		"commandId": "command1"
-		"type": "command"
-	 },
-	 {
-		"body": {"someCommand2Key": "someCommand2Value"},
-		"commandId": "command2"
-		"type": "command"
-	 },
-	 {
-		"body": {"someCommand3Key": "someCommand3Value"},
-		"targetedDocuments": ["document2"] 
-		"commandId": "command3"
-		"type": "command"
-	 }]
+[
+  {
+    "body": {
+      "someCommand1Key": "someCommand1Value"
+    },
+    "targetedDocuments": [
+      "document1",
+      "document2"
+    ],
+    "commandId": "command1",
+    "type": "command"
+  },
+  {
+    "body": {
+      "someCommand2Key": "someCommand2Value"
+    },
+    "commandId": "command2",
+    "type": "command"
+  },
+  {
+    "body": {
+      "someCommand3Key": "someCommand3Value"
+    },
+    "targetedDocuments": [
+      "document2"
+    ],
+    "commandId": "command3",
+    "type": "command"
+  }
+]
 ```
