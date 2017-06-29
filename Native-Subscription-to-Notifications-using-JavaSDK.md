@@ -56,7 +56,7 @@ class temperatureAppUser
     }
 }
 
-// This is our custom notificatio
+// This is our custom notification
 class TemperatureChangedNotification extends NotificationBase<Integer>
 {
     public TemperatureChangedNotification(Integer temperature)
