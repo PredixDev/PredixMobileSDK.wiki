@@ -31,6 +31,9 @@
 **iOS Examples**
 * [[Download Status Example]]
 
+**Java Examples**
+* [[Native Subscription to Notifications using JavaSDK]]
+
 **General**
 * [[Authenticating with Multi-IDP UAA]]
 
