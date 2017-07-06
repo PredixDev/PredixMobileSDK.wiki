@@ -172,12 +172,47 @@ A normal replication status when push filters, and pull channels have been confi
 
 
 ---
-##### Document retrieval
+##### Document Create, Read, Update, Delete
+**Method:** _POST_ _**pre-release**_
+
+**URL:** `http://pmapi/db/{databaseName}/document/{documentId}`
+
+**Input:** JSON dictionary 
+
+If URL does not include {documentId}, document will be created with either a random document id, or if input dictionary contains a key "_id" it, this value will be used as the document id.
+
+**Output:** Status code 201 on successfully creating the document. Document JSON will be returned on success. 
+
+Otherwise standard error status codes.
+
+---
 **Method:** _GET_
 
 **URL:** `http://pmapi/db/{databaseName}/document/{documentId}`
 
 **Output:** Standard HTTP status codes and JSON of properties from document with id of `{documentId}`.
+
+---
+**Method:** _PUT_ _**pre-release**_
+
+**URL:** `http://pmapi/db/{databaseName}/document/{documentId}`
+
+**Input:** JSON dictionary 
+
+Replaces the contents of the {documentId} document with the provided JSON dictionary.
+
+**Output:** Status code 200, on successfully updating the document. Document JSON will be returned on success. 
+
+Otherwise standard error status codes.
+
+---
+**Method:** _DELETE_ _**pre-release**_
+
+**URL:** `http://pmapi/db/{databaseName}/document/{documentId}`
+
+**Output:** Status code 200, on successfully deleting the document.
+
+Otherwise standard error status codes.
 
 ---
 #####  Document retrieval by type
