@@ -3,10 +3,11 @@
 #### Description: Command
 The Command service is used for creating and interacting with Commands. Commands are specific instructions sent to the Predix Mobile service where they are picked up by the Command Processor for processing. See [Mobile Service Overview](https://docs.predix.io/en-US/content/service/mobile/mobile_overview/) for more information on Commands, the Command Processor, and the CQRS pattern.
 
-Commands primary contain two elements:
+Commands primary contain three elements:
 
 `body` : A free-form dictionary of name/value pairs to be interpreted by the Predix Mobile Service Command Processor    
-`targetDocuments` : An optional array of document Ids associated with this Command
+`targetDocuments` : An optional array of document Ids associated with this Command   
+`tag` : an optional string that can be used to group or identify commands.
 
 When returned, the command dictionary will also contain:
 
@@ -25,6 +26,7 @@ When returned, the command dictionary will also contain:
       "document1",
       "document2"
     ],
+    "tag": "someTag",
     "commandId": "command1234",
     "type": "command"
   },
@@ -53,7 +55,8 @@ When returned, the command dictionary will also contain:
 **Input:** JSON dictionary consisting of:
 
 `body` : Dictionary of name/value pairs encompasing the command for the Command Processor.   
-`targetDocuments` : Optional array of document Ids associated with this Command.
+`targetDocuments` : Optional array of document Ids associated with this Command.   
+`tag` : an optional string that can be used to group or identify commands.
 
 **Output:** 
 
@@ -80,7 +83,8 @@ Standard HTTP status codes, including:
   "targetedDocuments": [
     "document1",
     "document2"
-  ]
+  ],
+  "tag": "someTag"
 }
 	
 ```
@@ -94,7 +98,8 @@ Standard HTTP status codes, including:
 **Input:** Same as [POST](#creating-a-command), JSON dictionary consisting of:
 
 `body` : Dictionary of name/value pairs encompasing the command for the Command Processor.
-`targetDocuments` : Optional array of document Ids associated with this Command.
+`targetDocuments` : Optional array of document Ids associated with this Command.   
+`tag` : an optional string that can be used to group or identify commands.
 
 **Output:**
 
@@ -121,7 +126,8 @@ Standard HTTP status codes, including:
   "targetedDocuments": [
     "document1",
     "document2"
-  ]
+  ],
+  "tag": "someTag"
 }
 	
 ```
@@ -167,6 +173,7 @@ A JSON array of the all Commands on the local system. Only the Commands themselv
       "document1",
       "document2"
     ],
+    "tag": "someTag",
     "commandId": "command1",
     "type": "command"
   },
