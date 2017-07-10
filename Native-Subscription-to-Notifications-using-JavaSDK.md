@@ -4,7 +4,7 @@ In addition to subscribing to notifications using Javascript via the ([Notify Se
 
 ### Examples
 
-In order to use the ```@Subscribe``` tag, you will need to import the Guava EventBus library (```com.google.common.eventbus.Subscribe```);
+In order to use the ```@Subscribe``` tag, you will need to import the Guava EventBus library (```com.google.common.eventbus.Subscribe```).
 
 
 #### Subscribing to [ReachabilityWatcherNotification](https://github.com/PredixDev/PredixMobileSDK/wiki/Posted-Notifications#connectivity):
