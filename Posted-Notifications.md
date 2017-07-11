@@ -18,6 +18,7 @@ Possible flags:
 *Name:* DatabaseDownloadNotification  
 *Parameters:* Dictionary describing current download state.
 
+* database: name of the database
 * type: "push" or "pull"
 * totalChangesCount: number of total changes being downloaded/uploaded 
 * completedChangesCount: number of changes that have been downloaded/uploaded
