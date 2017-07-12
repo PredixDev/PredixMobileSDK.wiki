@@ -59,7 +59,7 @@ class temperatureAppUser
     }
 }
 
-// This is our custom notification
+// This is our custom notification which extends com.ge.predix.mobile.platform.NotificationBase
 class TemperatureChangedNotification extends NotificationBase<Integer>
 {
     public TemperatureChangedNotification(Integer temperature)
