@@ -28,6 +28,7 @@ Notification posted when database replication events occur.
 * lastErrorDescription: Only included if there was an error.
 * lastErrorCode: Only included if there was an error.
 
+---
 ##### DatabaseChangedNotification:
 Notification posted when documents change in the database
 
