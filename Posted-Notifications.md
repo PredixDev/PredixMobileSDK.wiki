@@ -15,6 +15,8 @@ Possible flags:
 
 ---
 ##### Data Download status:
+Notification posted when database replication events occur.
+
 *Name:* DatabaseDownloadNotification  
 *Parameters:* Dictionary describing current download state.
 
@@ -25,6 +27,18 @@ Possible flags:
 * currentStatus: Possible values: "Stopped" / "Offline" / "Idle" / "Active"
 * lastErrorDescription: Only included if there was an error.
 * lastErrorCode: Only included if there was an error.
+
+##### DatabaseChangedNotification:
+Notification posted when documents change in the database
+
+*Name:* DatabaseChangedNotification
+*Parameters:* Dictionary describing current changes.
+
+* documentID : Id of the changed document
+* revisionID : The Id of the newly-added revision. An empty value means the document was purged.
+* inConflict : True if the document is in conflict. (The conflict might pre-date this change.)
+* fromReplication : True if the document change was from replication
+* isDeletion : True if the document is deleted.
 
 ---
 ##### Document Changes:
