@@ -29,10 +29,10 @@ Notification posted when database replication events occur.
 * lastErrorCode: Only included if there was an error.
 
 ---
-##### DatabaseChangedNotification:
+##### Database Changed Notification:
 Notification posted when documents change in the database
 
-*Name:* DatabaseChangedNotification
+*Name:* DatabaseChangedNotification    
 *Parameters:* Dictionary describing current changes.
 
 * documentID : Id of the changed document
