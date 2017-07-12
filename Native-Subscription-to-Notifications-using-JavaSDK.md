@@ -22,7 +22,7 @@ In order to use the ```@Subscribe``` tag, you will need to import the Guava Even
 ```
 #### Creating and subscribing to custom notifications:
 
-You can subscribe to custom notifications(extending ```NotificationBase```) natively or by using NotifyService. For example, you can subscribe to notification name, "TemperatureChangedNotification", to receive all temperature change notifications as shown in the example below:
+You can subscribe to custom notifications(extending ```java NotificationBase```) natively or by using NotifyService. For example, you can subscribe to notification name, "TemperatureChangedNotification", to receive all temperature change notifications as shown in the example below:
 
 ```java 
 public class temperatureApp
