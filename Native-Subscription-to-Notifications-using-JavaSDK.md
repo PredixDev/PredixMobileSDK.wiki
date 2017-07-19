@@ -42,12 +42,12 @@ class TemperatureAppUser
     private static int hot = 90;
     private static int cold = 32;
 
-    // Subscribe our listeners (annotated with @Subcribe) to sent notifcations
+    // Register our listeners (annotated with @Subcribe) to notifications
     public void startListening() {
         PlatformImpl.instance.getNotificationRegistrar().registerListener(this);
     }
 
-    // Unsubscribe listeners in this class from notification
+    // Unregister listeners in this class from notifications
     public void stopListening() {
         PlatformImpl.instance.getNotificationRegistrar().unRegisterListener(this);
     }
