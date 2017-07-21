@@ -272,7 +272,7 @@ If no JSON dictionary is POSTed, or the JSON dictionary cannot be parsed, the re
 The resulting output will be a JSON dictionary containing these keys:
 
 * `error`: If an error occured during the query, this will be a string containing error details.
-* `offset`: The offset into the total result data rows, as specified by the input `limitRows` parameter
+* `offset`: The offset into the total result data rows, as specified by the input `skipRows` parameter
 * `count`: Number of rows in the returned result set
 * `includesDocuments`: Boolean value as specified by the input `includeDocuments` parameter, indicating documents are or are not included in the result rows.
 *  `rows`: Array of JSON dictionaries containing the query results with these keys:
