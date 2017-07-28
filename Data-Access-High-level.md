@@ -173,7 +173,7 @@ A normal replication status when push filters, and pull channels have been confi
 
 ---
 ##### Document Create, Read, Update, Delete
-**Method:** _POST_ _**pre-release**_
+**Method:** _POST_ **_Not yet supported in Java or Android._**
 
 **URL:** `http://pmapi/db/{databaseName}/document/{documentId}`
 
@@ -186,14 +186,14 @@ If URL does not include {documentId}, document will be created with either a ran
 Otherwise standard error status codes.
 
 ---
-**Method:** _GET_
+**Method:** _GET_ 
 
 **URL:** `http://pmapi/db/{databaseName}/document/{documentId}`
 
 **Output:** Standard HTTP status codes and JSON of properties from document with id of `{documentId}`.
 
 ---
-**Method:** _PUT_ _**pre-release**_
+**Method:** _PUT_ **_Not yet supported in Java or Android._**
 
 **URL:** `http://pmapi/db/{databaseName}/document/{documentId}`
 
@@ -206,7 +206,7 @@ Replaces the contents of the {documentId} document with the provided JSON dictio
 Otherwise standard error status codes.
 
 ---
-**Method:** _DELETE_ _**pre-release**_
+**Method:** _DELETE_ **_Not yet supported in Java or Android._**
 
 **URL:** `http://pmapi/db/{databaseName}/document/{documentId}`
 
@@ -226,7 +226,7 @@ Otherwise standard error status codes.
 ---
 #####  Querying Views
 
-**_PRE-RELEASE INFORMATION: Querying views is targeted for Apple SDK release v3.5, Java and Android to follow sometime after._**
+**_Not yet supported in Java or Android._**
 
 **Method:** _POST_
 

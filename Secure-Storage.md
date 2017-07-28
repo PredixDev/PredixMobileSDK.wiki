@@ -31,8 +31,6 @@ If *prompt* query string is provided, this prompt will override the promptToRead
 404 - Either *key* was not found in the secure storage, or the authentication failed.    
 
 ---
-_Coming in the next release_
-
 **Method:** _DELETE_
 
 **URL:** _http://pmapi/secstorage_
