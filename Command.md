@@ -1,8 +1,8 @@
 
 #### Description: Command
-The Command service is used for creating and interacting with Commands. Commands are specific instructions sent to the Predix Mobile service where they are picked up by the Command Processor for processing. See [Mobile Service Overview](https://docs.predix.io/en-US/content/service/mobile/mobile_overview/) for more information on Commands, the Command Processor, and the CQRS pattern.
+The Command service is used for creating commands and interacting with them. Commands are specific instructions sent to the Predix Mobile service where they are picked up by the Command Processor for processing. See [Mobile Service Overview](https://docs.predix.io/en-US/content/service/mobile/mobile_overview/) for more information on Commands, the Command Processor, and the CQRS pattern.
 
-Commands primary contain three elements:
+Commands contain three main elements:
 
 `body` : A free-form dictionary of name/value pairs to be interpreted by the Predix Mobile Service Command Processor    
 `targetDocuments` : An optional array of document Ids associated with this Command   
