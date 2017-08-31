@@ -73,7 +73,7 @@ Let's assume our UI needs to display our _id field, and the data field:
     doc_color       blue
 
 A view with a map/reduce defined like this can acheive this:
-
+```swift
     PredixMobilityConfiguration.appendDataViewDefinition("views/get_id", version: "1.0", 
       mapFunction: { (properties, emit) in
     	  // This emit gives us keys of the "_id" field, and values of the "data" field
@@ -132,16 +132,18 @@ This query definition will result in a returned JSON object like:
       ],
       "total_rows": 6
     }
+```
+
 
 We can see here that our original document ids are associated with the latest draft data. No special handling is needed when data does not have a draft, and this type of map/reduce pattern can be very efficient.
 
-A similar technique could be used to return just the id of the deepest level draft document, or other manipulations.
+A similar technique could be used to return just the id of the deepest level draft document or other manipulations.
 
 ###### *Full Text Search views:*
-A view can be setup to allow for full text searching in string fields. The class FullTextSearch has a static function, createKey. If the output of this function is used as the first parameter of the emit function, the resulting view will be a full text search view.
+A view can be setup to allow for full text searching in string fields. The class FullTextSearch has a static function, createKey. If the output of this function is used as the first parameter of the emit function, the resulting view will be a full-text search view.
 
 Example:
-
+```swift
     PredixMobilityConfiguration.appendDataViewDefinition("myviews/search_large_text", version: "1", mapFunction: { (properties, emit) -> () in
         if let largeText = properties["largeText"] as? String
         {
@@ -149,8 +151,10 @@ Example:
            emit(textKey, nil)
         }
     })
+```
 
-Querying a full text view can then be done using the CDB service:
+
+Querying a full-text view can then be done using the CDB service:
 
     http://pmapi/cdb/~/_design/myviews/_view/search_large_text?full_text=%22searchterm%22
 
@@ -166,7 +170,7 @@ The *full_text* parameter can include:
 * You can also put the words *AND* or *OR* (in all caps) between terms.
 * The word *NOT* (in all caps) before a term negates it: only rows that don't include it will be returned.
 * The word *NEAR* (in all caps) between terms is like *AND* but also requires that the matches be near each other. 
-* NEAR can be followed by a "/" and a number to indicate how near one term must be from another to be a match: NEAR/3 would indicate the search terms must been within three words of each other. Default NEAR alone is equivalent to NEAR/10.
+* NEAR can be followed by a "/" and a number to indicate how near one term must be from another to be a match: NEAR/3 would indicate the search terms must be within three words of each other. Default NEAR alone is equivalent to NEAR/10.
 * Multiple terms or expressions can be wrapped in parentheses for grouping.
 
 ### Properties:
@@ -179,10 +183,10 @@ By default the SDK will automatically listen for these application state events:
    * applicationDidBecomeActive
    * applicationWillTerminate
 
-   Setting this property to false will prevent this, in which case the container app is expected to call the these methods on the SDK directly. If this property is true, but the SDK method for a state event is called by the container anyway, the SDK will stop listening to that particular event, and expect the container app to continue to call the method directly.
+   Setting this property to false will prevent this, in which case the container app is expected to call these methods on the SDK directly. If this property is true, but the SDK method for a state event is called by the container anyway, the SDK will stop listening to that particular event, and expect the container app to continue to call the method directly.
 
 * ##### considerUIReadyWhenApplicationDidBecomeActive
-The SDK needs to know when the UI is ready to start interaction and to display elements on the screen. By default, the SDK knows the UI is ready when the SDK's applicationDidBecomeActive method is called. This behavior can be overridden by setting this property to false. In which case the SDK will wait until it receives a posted "UIReadyNotification" notification before considering the UI to be ready to start interaction.
+The SDK needs to know when the UI is ready to start the interaction and to display elements on the screen. By default, the SDK knows the UI is ready when the SDK's applicationDidBecomeActive method is called. This behavior can be overridden by setting this property to false. In which case the SDK will wait until it receives a posted `UIReadyNotification` notification before considering the UI to be ready to start interaction.
 
 * ##### defaultLoggingLevel
 sets a default logging level for logging within the system.
