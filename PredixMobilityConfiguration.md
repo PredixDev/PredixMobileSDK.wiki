@@ -27,7 +27,7 @@ Used to create data views for querying data documents within the application.
 [MapReduce](https://en.wikipedia.org/wiki/MapReduce) is a common pattern.
 
 **Examples:**
-
+```swift
     PredixMobilityConfiguration.appendDataViewDefinition("myviews/documents_by_type", version: "1", mapFunction: { (properties, emit) -> () in
         if let type = properties["type"] as? String
         {
@@ -38,6 +38,9 @@ Used to create data views for querying data documents within the application.
             }
         }
     })
+
+```
+
 
 Then a subsequent query:
 
