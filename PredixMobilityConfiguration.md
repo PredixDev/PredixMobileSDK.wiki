@@ -54,13 +54,15 @@ Consider this scenario, you have a document to update, but the update may fail d
 First, to update a document, using CQRS pattern, you're going to create a seperate command document. This will be the message to a backend command processor to validate and perform the update. Secondly, create a draft document, which will be a copy of the original document, and the changes being requested in the command. This draft document should have the same _id as the original document, plus a suffix to identify it as a draft, like "_DRAFT". Extrapolating this pattern further, you could make additional updates to the same document, by further appending the draft suffix, and creating additional command documents. These draft documents should be assigned a channel private to the user, so while the documents will replicate to the server, they will not be distributed to any other users.
 
 So, using this pattern, you will have data that looks like this:
-
+```json
     {"_id": "doc_fruit", "data": "apple", "channel" : "everyone"},
     {"_id": "doc_fruit_DRAFT", "data": "orange", "channel" : "user"},
     {"_id": "doc_fruit_DRAFT_DRAFT", "data": "banana", "channel" : "user"},
     {"_id": "doc_furniture", "data": "chair", "channel" : "everyone"},
     {"_id": "doc_furniture_DRAFT", "data": "table", "channel" : "user"},
     {"_id": "doc_color", "data": "blue", "channel" : "everyone"}
+```
+
 
 Let's assume our UI needs to display our _id field, and the data field:
 
