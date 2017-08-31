@@ -106,9 +106,9 @@ A view with a map/reduce defined like this can acheive this:
           }
           return returnData 
     })
-'''
+```
 This query definition will result in a returned JSON object like:
-'''json
+```json
     {
       "offset": 0,
       "rows": [
