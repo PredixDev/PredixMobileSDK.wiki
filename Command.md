@@ -15,7 +15,7 @@ When returned, the command dictionary will also contain:
 
 **Example Response:**
 
-```
+```json
 {
   "command": {
     "body": {
@@ -74,7 +74,7 @@ Standard HTTP status codes, including:
 
 `POST http://pmapi/command`
 
-```
+```json
 {
   "body": {
     "someKey": "someValue"
@@ -96,7 +96,7 @@ Standard HTTP status codes, including:
 
 **Input:** Same as [POST](#creating-a-command), JSON dictionary consisting of:
 
-`body` : Dictionary of name/value pairs encompasing the command for the Command Processor.
+`body` : Dictionary of name/value pairs encompassing the command for the Command Processor.
 `targetDocuments` : Optional array of document Ids associated with this Command.   
 `tag` : an optional string that can be used to group or identify commands.
 
@@ -117,7 +117,7 @@ Standard HTTP status codes, including:
 
 `POST http://pmapi/command`
 
-```
+```json
 {
   "body": {
     "someKey": "someValue"
@@ -158,7 +158,7 @@ Standard HTTP status codes, including:
 
 **Output:** 
 
-A JSON array of the all Commands on the local system. Only the Commands themselves are returned, not related Target Documents.
+A JSON array of all Commands on the local system. Only the Commands themselves are returned, not related Target Documents.
 
 **Example Response:**
 
