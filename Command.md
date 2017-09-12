@@ -17,30 +17,28 @@ When returned, the command dictionary will also contain:
 
 ```json
 {
-  "command": {
-    "body": {
-      "someKey": "someValue"
-    },
-    "targetedDocuments": [
-      "document1",
-      "document2"
-    ],
-    "tag": "someTag",
-    "commandId": "command1234",
-    "type": "command"
-  },
-  "targetDocumentData": [
-    {
-      "_id": "document1",
-      "document1Keys": "document1Values",
-      
-    },
-    {
-      "_id": "document2",
-      "document2Keys": "document2Values",
-      
-    }
-  ]
+   "command":{
+      "body":{
+         "someKey":"someValue"
+      },
+      "targetedDocuments":[
+         "document1",
+         "document2"
+      ],
+      "tag":"someTag",
+      "commandId":"command1234",
+      "type":"command"
+   },
+   "targetDocumentData":[
+      {
+         "_id":"document1",
+         "document1Keys":"document1Values"
+      },
+      {
+         "_id":"document2",
+         "document2Keys":"document2Values"
+      }
+   ]
 }
 	
 ```
@@ -53,7 +51,7 @@ When returned, the command dictionary will also contain:
 
 **Input:** JSON dictionary consisting of:
 
-`body` : Dictionary of name/value pairs encompasing the command for the Command Processor.   
+`body` : Dictionary of name/value pairs encompassing the command for the Command Processor.   
 `targetDocuments` : Optional array of document Ids associated with this Command.   
 `tag` : an optional string that can be used to group or identify commands.
 
