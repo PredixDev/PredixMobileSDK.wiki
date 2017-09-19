@@ -277,10 +277,10 @@ The resulting output will be a JSON dictionary containing these keys:
 * `includesDocuments`: Boolean value as specified by the input `includeDocuments` parameter, indicating documents are or are not included in the result rows.
 *  `rows`: Array of JSON dictionaries containing the query results with these keys:
 
-	* `id`: The document id of the document related to this row. If the view for this query contained a map/reduce function this elememnt may not be included, if there is no direct document associated with each row.
+	* `id`: The document id of the document related to this row. If the view for this query contained a map/reduce function this element may not be included, if there is no direct document associated with each row.
 	* `key`: The view's key for this row, as specifed by the view definition.
 	* `value`: The view's value for this row, as specified by the view definition. If the view did not define a value this element will not be included.
-	* `doc`: The document contents associated with this row, if the `includeDocuments` parameter was `true` in the query parameter input. Like the `id` element, if the view for this query contained a map/reduce function this elememnt may not be included if there is no direct document associated with each row.
+	* `doc`: The document contents associated with this row, if the `includeDocuments` parameter was `true` in the query parameter input. Like the `id` element, if the view for this query contained a map/reduce function this element may not be included if there is no direct document associated with each row.
 
 **See Also:** See also, native view creation:
 
