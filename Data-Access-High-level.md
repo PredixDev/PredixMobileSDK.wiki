@@ -321,7 +321,7 @@ Then to create a query that will return data from documents whose type is either
 
 * Response Status: 200 OK
 * Response JSON:
-* 
+ 
 	```json
 	{
 	    "offset": 0,
