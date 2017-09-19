@@ -313,7 +313,7 @@ Then to create a query that will return data from documents whose type is either
 	
 	POST body:
 	
-	```
+	```json
 	{
 		"keys": ["fruit", "meat"]
 	}
@@ -322,7 +322,7 @@ Then to create a query that will return data from documents whose type is either
 * Response Status: 200 OK
 * Response JSON:
 * 
-	```
+	```json
 	{
 	    "offset": 0,
    	    "count": 5,
@@ -359,7 +359,7 @@ Then to create a query that will return data from documents whose type is either
 	
 Similarly, if the POST body was:
 
-	```
+	```json
 	{
 		"startkey": "m"
 		"script": "foodsUpdated"
@@ -369,7 +369,7 @@ Similarly, if the POST body was:
 * Response Status: 200 OK
 * Response JSON:
 		
-	```
+	```json
 	{
 	    "offset": 0,
    	    "count": 6,
@@ -417,7 +417,7 @@ If then new document is added to the database:
 
 The JavaScript function foodsUpdated would be called, with a JSON parameter containing:
 
-	```
+	```json
 	{
 	    "offset": 0,
    	    "count": 7,
