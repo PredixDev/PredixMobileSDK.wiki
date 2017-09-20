@@ -24,7 +24,7 @@ $ pm apps -w
 **URL:** _http://pmapi/window/pane?webapp=_**appname**
 
 If using `appname` for the API call, your `app.json` file's dependencies must contain your web app name and version. For example:
-```
+```json
   {
     "name": "FunctionalTestSuite",
     "version": "1.0.0",
