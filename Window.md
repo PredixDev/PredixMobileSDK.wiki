@@ -1,4 +1,4 @@
-###Description: Window Service
+### Description: Window Service
 Window management service. Manages the display of web apps within the system.
 #### Load web app by appnameID
 **Method:** _POST_
