@@ -4,7 +4,7 @@ Window management service. Manages the display of web apps within the system.
 **Method:** _POST_
 
 **URL:** _http://pmapi/window/pane?webapp=_**appnameID**
-Use the `pm apps -w` command to obtain the ID. The ID is in the Channel column in the output.
+Use the `pm apps -w` command to obtain the ID. The ID is displayed in the Channel column in the output.
 ```
 $ pm apps -w
 ┌──────────┬──────────────────────────────┬──────────┬────────────────────────────────────────┐
