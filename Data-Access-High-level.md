@@ -66,14 +66,14 @@ Sets the active filter and parameters. Only one filter can be active at a time.
 
     {
         "filter" : "myFilter"
-        "parameters" : {"someKey", "someValue"}
+        "parameters" : {"someKey": "someValue"}
     }
 
 The `filter` parameter is required, the `parameters` parameter is optional.
 
 The `filter` parameter is the name of the filter, as defined within the Container code. The filter name must be predefined in the native code in order to use the filter.
 
-The `parameters` parameter is supplied to the filter code when determining if a document should be replication from the client to the server.
+The `parameters` parameter is supplied to the filter code when determining if a document should be replication from the client to the server. It must be a dictionary, with string type keys.
 
 **Output:**  HTTP Status codes:
 - 200 (OK) if inputs are valid, and the filter configuration operation was successful. 
